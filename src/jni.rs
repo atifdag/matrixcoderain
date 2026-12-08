@@ -117,7 +117,8 @@ pub unsafe extern "system" fn Java_com_atifdag_matrixcoderain_MatrixNative_rende
     unsafe { ffi::matrix_render_rgba(handle as u64, address, capacity, stride) }
 }
 
-/// Sayaçları ve çizim sürelerini Türkçe tek satır olarak döndürür; hata olursa boş değer.
+/// Sayaçları, çizim sürelerini ve kare aralıklarını Türkçe tek satır olarak döndürür;
+/// hata olursa boş değer.
 ///
 /// # Güvenlik
 /// `env` geçerli bir Java ortamı olmalıdır.

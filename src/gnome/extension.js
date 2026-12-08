@@ -71,6 +71,8 @@ export default class MatrixExtension extends Extension {
         this._idleWatch = 0;
         // Çalışan program (bkz. launch); program yoksa boştur.
         this._program = null;
+        // Yanıtı beklenen başlatma isteği; _stop() bunu silerek isteği iptal eder.
+        this._pendingStart = null;
 
         this._watchIdle();
         this._settings.connectObject('changed::start-delay', () => this._watchIdle(), this);
@@ -100,10 +102,18 @@ export default class MatrixExtension extends Extension {
     /** Ekran koruyucuyu başlatır. Video izlenirken olduğu gibi bir uygulama
      * boşta kalmayı engellediyse veya ekran zaten kilitliyse başlamaz. */
     async _start() {
-        if (this._program || Main.screenShield.active || Main.sessionMode.isLocked)
+        if (this._program || this._screenShielded())
             return;
-        // Beklerken eklenti kapatılmış veya program başlamış olabilir.
-        if (await this._idleInhibited() || this._program || !this._settings)
+        // Oturum yöneticisinin yanıtı beklenirken GNOME ekranı karartabilir,
+        // kilitleyebilir veya eklenti kapatılabilir. Bunlar _stop() çağırır ve
+        // isteği siler; yanıt gelince istek silinmişse program başlatılmaz.
+        const request = {};
+        this._pendingStart = request;
+        const inhibited = await this._idleInhibited();
+        if (this._pendingStart !== request)
+            return;
+        this._pendingStart = null;
+        if (inhibited || this._program || this._screenShielded())
             return;
         try {
             const program = launch([GLib.build_filenamev([this.path, 'matrixcoderain']), '/s']);
@@ -115,6 +125,11 @@ export default class MatrixExtension extends Extension {
         } catch (e) {
             console.error(`Matrix - Kod Yağmuru başlatılamadı: ${e.message}`);
         }
+    }
+
+    /** GNOME ekranı karartıyor veya ekran kilitli mi? */
+    _screenShielded() {
+        return Main.screenShield.active || Main.sessionMode.isLocked;
     }
 
     /** Bir uygulama boşta kalmayı engelliyor mu? Oturum yöneticisine
@@ -146,8 +161,9 @@ export default class MatrixExtension extends Extension {
         });
     }
 
-    /** Çalışan programı kapatır. */
+    /** Çalışan programı kapatır; yanıtı beklenen başlatma isteğini de iptal eder. */
     _stop() {
+        this._pendingStart = null;
         this._program?.subprocess.send_signal(SIGTERM);
         this._program = null;
     }

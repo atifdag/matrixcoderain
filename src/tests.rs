@@ -62,6 +62,27 @@ fn pause_late_calls_and_resume() {
     assert_eq!(e.stats().steps, 1);
 }
 
+/// Kare aralığı art arda iki çizim arasındaki süredir. Durdurulup yeniden
+/// başlatılınca aradaki bekleme kare aralığı sayılmamalı; sayılırsa her
+/// uyanıştan sonra kayıt kare kaçırılmış gibi görünür.
+#[test]
+fn frame_interval_excludes_pause() {
+    let mut e = engine();
+    let _ = frame(&mut e);
+    assert_eq!(e.stats().frame_p95_us, 0, "tek karede aralık olmaz");
+    let _ = frame(&mut e);
+    e.set_active(false);
+    std::thread::sleep(Duration::from_millis(200));
+    e.set_active(true);
+    let _ = frame(&mut e);
+    let stats = e.stats();
+    assert_eq!(stats.frames, 3);
+    assert!(
+        stats.frame_p95_us < 200_000,
+        "duraklama kare aralığına eklendi: {stats}"
+    );
+}
+
 /// Gece yarısı saat yenilenmeli; geçersiz boyut, saat ve yazı tipi reddedilmeli.
 #[test]
 fn midnight_redraw_and_input_limits() {

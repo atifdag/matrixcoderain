@@ -40,7 +40,7 @@ int32_t matrix_resize(uint64_t handle, uint32_t width, uint32_t height);
    kapsamalıdır. */
 int32_t matrix_render_rgba(uint64_t handle, uint8_t *target, size_t len, size_t stride);
 
-/* Sayaçları ve son karelerin çizim sürelerini Türkçe tek satır olarak yazar.
+/* Sayaçları, son karelerin çizim sürelerini ve kare aralıklarını Türkçe tek satır olarak yazar.
    Metin UTF-8'dir, sonuna sıfır eklenir; 256 baytlık alan her zaman yeterlidir. */
 int32_t matrix_stats_text(uint64_t handle, uint8_t *text, size_t len);
 

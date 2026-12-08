@@ -252,7 +252,7 @@ pub unsafe extern "C" fn matrix_render_rgba(
     })
 }
 
-/// Sayaçları ve son karelerin çizim sürelerini Türkçe tek satır olarak yazar.
+/// Sayaçları, son karelerin çizim sürelerini ve kare aralıklarını Türkçe tek satır olarak yazar.
 /// Metin UTF-8'dir ve sonuna sıfır baytı eklenir; 256 bayt her zaman yeterlidir.
 ///
 /// # Güvenlik
@@ -402,5 +402,21 @@ mod tests {
             BUFFER
         );
         assert_eq!(matrix_destroy(id), OK);
+    }
+
+    /// `matrix.h` 256 baytlık alanın her zaman yeteceğini söyler; en uzun özet
+    /// de sonundaki sıfır baytıyla birlikte bu alana sığmalı.
+    #[test]
+    fn longest_stats_text_fits() {
+        let longest = crate::Stats {
+            steps: u64::MAX,
+            frames: u64::MAX,
+            render_p50_us: u32::MAX,
+            render_p95_us: u32::MAX,
+            frame_p50_us: u32::MAX,
+            frame_p95_us: u32::MAX,
+        };
+        let length = longest.to_string().len();
+        assert!(length < 256, "özet {length} bayt");
     }
 }

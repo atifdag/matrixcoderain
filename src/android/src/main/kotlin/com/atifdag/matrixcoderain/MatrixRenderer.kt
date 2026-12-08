@@ -20,6 +20,10 @@ import kotlin.math.max
  * yapılır. Bu koşullardan biri kalkınca bekleyen çizim işi kaldırılır; yeni iş
  * zamanlanmaz. Motor, görüntü alanı ve yüzey yalnız çizim iş parçacığında kullanılır.
  *
+ * Yüzeye erişim [surfaceLock] altında yapılır. [surfaceDestroyed] aynı kilidi
+ * alarak yüzeyi geçersiz sayar; böylece süren kare bitmeden dönmez ve döndükten
+ * sonra yüzeye hiç dokunulmaz. Bu güvence bir bekleme süresine bağlı değildir.
+ *
  * Pil, ısı ve bellek için yüzey ekranın yarı boyutunda istenir; görüntü yüzeye
  * bire bir çizilir ve ekrana büyütmeyi ekran donanımı yapar.
  */
@@ -28,6 +32,12 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
     private val thread = HandlerThread("MatrixKodYagmuru").apply { start() }
     private val handler = Handler(thread.looper)
     private val drawTask = Runnable { drawFrame() }
+
+    /** Yüzeye kare koyma ile yüzeyin kapanmasını birbirinden ayırır. */
+    private val surfaceLock = Any()
+
+    /** Sistem yüzeyi verdi ve henüz geri almadı. Yalnız [surfaceLock] altında okunur ve yazılır. */
+    private var surfaceAlive = false
 
     // Aşağıdaki alanlara yalnız çizim iş parçacığından erişilir.
     private var engine = 0L
@@ -64,7 +74,9 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
         refresh()
     }
 
-    override fun surfaceCreated(holder: SurfaceHolder) = Unit
+    override fun surfaceCreated(holder: SurfaceHolder) {
+        synchronized(surfaceLock) { surfaceAlive = true }
+    }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) =
         onRenderThread {
@@ -73,15 +85,25 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
             refresh()
         }
 
-    /** Yüzey kaybolmadan önce süren çizimin bitmesi beklenir; yüzeye geç erişim olmaz. */
-    override fun surfaceDestroyed(holder: SurfaceHolder) = onRenderThreadAndWait {
-        surfaceReady = false
-        refresh()
+    /**
+     * Sistem, bu çağrı döndükten sonra yüzeyi geri alır. Kilit, süren bir kare
+     * konuyorsa onun bitmesini bekletir; sonraki kareler yüzeye konmaz. Çizimin
+     * durdurulması ayrıca çizim iş parçacığına bildirilir.
+     */
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        synchronized(surfaceLock) { surfaceAlive = false }
+        onRenderThread {
+            surfaceReady = false
+            refresh()
+        }
     }
 
     /** Motoru ve iş parçacığını kapatır. Tekrar çağrılması güvenlidir. */
     fun release() {
         holder.removeCallback(this)
+        // Geri çağrı kaldırıldığı için sistem artık surfaceDestroyed() çağırmaz;
+        // yüzey burada geçersiz sayılır.
+        synchronized(surfaceLock) { surfaceAlive = false }
         if (!thread.isAlive) return
         onRenderThreadAndWait {
             surfaceReady = false
@@ -167,16 +189,19 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
 
     /** Görüntüyü yüzeye bire bir koyar. Yüzey kullanılamıyorsa kareyi atlar. */
     private fun present(bitmap: Bitmap) {
-        val canvas = try {
-            holder.lockHardwareCanvas()
-        } catch (e: IllegalStateException) {
-            Log.w(TAG, "Çizim yüzeyi kullanılamıyor.", e)
-            null
-        } ?: return
-        try {
-            canvas.drawBitmap(bitmap, 0f, 0f, null)
-        } finally {
-            holder.unlockCanvasAndPost(canvas)
+        synchronized(surfaceLock) {
+            if (!surfaceAlive) return
+            val canvas = try {
+                holder.lockHardwareCanvas()
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Çizim yüzeyi kullanılamıyor.", e)
+                null
+            } ?: return
+            try {
+                canvas.drawBitmap(bitmap, 0f, 0f, null)
+            } finally {
+                holder.unlockCanvasAndPost(canvas)
+            }
         }
     }
 
@@ -185,7 +210,11 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
         handler.post { work() }
     }
 
-    /** İşi çizim iş parçacığında yapar ve bitmesini en çok bir saniye bekler. */
+    /**
+     * İşi çizim iş parçacığında yapar ve bitmesini en çok bir saniye bekler.
+     * Süre dolsa da iş sırada kalır ve yapılır; yüzey güvenliği bu beklemeye
+     * değil [surfaceLock] kilidine dayanır.
+     */
     private fun onRenderThreadAndWait(work: () -> Unit) {
         val done = CountDownLatch(1)
         handler.post {
@@ -207,7 +236,7 @@ internal class MatrixRenderer(view: SurfaceView) : SurfaceHolder.Callback {
         /** Yüzey ve görüntü her iki eksende ekranın yarı boyutundadır. */
         const val RENDER_SCALE = 0.5f
 
-        /** Yüzey kapanırken çizimin bitmesini bekleme sınırı. */
+        /** Kapanırken motorun bırakılmasını bekleme sınırı. */
         const val WAIT_MS = 1_000L
 
         /** Çalışırken sayaçların kayda yazılma aralığı: bir dakika. */

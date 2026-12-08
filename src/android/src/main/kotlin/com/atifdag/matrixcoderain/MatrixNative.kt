@@ -26,7 +26,7 @@ internal object MatrixNative {
     /** Görüntüyü doğrudan bellekli alana her piksel için kırmızı, yeşil, mavi, 255 sırasıyla yazar. */
     external fun render(handle: Long, target: ByteBuffer, stride: Int): Int
 
-    /** Sayaçları ve son karelerin çizim sürelerini Türkçe tek satır olarak verir; hata olursa null. */
+    /** Sayaçları, son karelerin çizim sürelerini ve kare aralıklarını Türkçe tek satır olarak verir; hata olursa null. */
     external fun statsText(handle: Long): String?
 
     /** Motoru kapatır. */

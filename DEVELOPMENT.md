@@ -276,10 +276,10 @@ Ortam değişkenleri:
 Her platform; çizim başladığında, durduğunda ve çalışırken dakikada bir şu biçimde bir satır yazar:
 
 ```text
-Çalışıyor: 1500 yağmur adımı, 1498 kare; çizim süresi ortanca 2.1 ms, yüzde 95 3.4 ms
+Çalışıyor: 1500 yağmur adımı, 1498 kare; çizim süresi ortanca 2.1 ms, yüzde 95 3.4 ms; kare aralığı ortanca 40.0 ms, yüzde 95 41.2 ms
 ```
 
-Çizim süreleri son 256 kareden hesaplanır. "Çizim durdu" ile sonraki "Çizim başladı" satırlarında kare sayısının aynı olması, aradaki sürede (ör. ekran kapalıyken) hiç çizim yapılmadığını gösterir. macOS'ta ekran koruyucu her başlangıçta yeniden kurulur; orada "Ekran uyudu" ile "Ekran uyandı" satırlarındaki kare sayısına bakılır. macOS satırlarında önizleme "(önizleme)" diye ayrılır ve "Çizim başladı" satırı görüntü boyutunu da yazar.
+Çizim süresi, ortak kitaplığın kareyi görüntü alanına çizmesidir; yağmurun ilerletilmesi, renk dönüşümü, görüntünün kopyalanması ve ekrana konması bu süreye girmez. Bu yüzden saniyedeki kare sayısını göstermez. Kare aralığı, art arda iki çizimin başlangıçları arasındaki süredir; bir karenin bütün işini ve bekleyişini kapsar ve ekranın saniyede kaç kare aldığını gösterir. Hedef aralık Windows, Linux ve macOS'ta 40 ms, Android'de 66 ms'dir; iPhone'da sistem 25 kare isteğini ekranın tazeleme hızına yuvarlar (60 Hz ekranda 33 ms). Kare aralığı hedefi belirgin biçimde aşıyorsa kare kaçırılıyordur. Çizim durdurulup yeniden başlayınca aradaki süre kare aralığına girmez. İki değer de son 256 kareden, en yakın sıra yöntemiyle hesaplanır. "Çizim durdu" ile sonraki "Çizim başladı" satırlarında kare sayısının aynı olması, aradaki sürede (ör. ekran kapalıyken) hiç çizim yapılmadığını gösterir. macOS'ta ekran koruyucu her başlangıçta yeniden kurulur; orada "Ekran uyudu" ile "Ekran uyandı" satırlarındaki kare sayısına bakılır. macOS satırlarında önizleme "(önizleme)" diye ayrılır ve "Çizim başladı" satırı görüntü boyutunu da yazar.
 
 Linux'ta xscreensaver programı kapatıp yeniden başlattığı için yeni programın "Çizim başladı" satırı 0 kareyle başlar. xscreensaver ve GNOME eklentisi programı SIGTERM ile kapatır. Sürüm derlemesi bu sinyalle hemen kapanır ve "Çizim durdu" satırı yazmaz; xscreensaver'da durma anı onun kendi kaydında "killing pid" satırıyla görünür. Hata ayıklama derlemesi (`cargo build`) sinyali yakalar; çizimi durdurup "Çizim durdu" ve "Çıkış" satırlarını yazar.
 
@@ -318,7 +318,7 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | GNOME 42–48 | Eklenti ayarlarını açın, başlama süresini değiştirin | Ayar penceresi açılır; yeni süre bir sonraki boşta kalmada geçerlidir |
 | Android | Şarjda, boşta; ekrana dokunun | Ekran koruyucu açılır; dokununca kapanır |
 | Android | Ekran koruyucu açıkken ekranı güç tuşuyla kapatın | Çizim durur; PIN ve parmak izi ekranı değişmez |
-| Android | 30 dakika çalıştırın | Isınma ve pil kullanımı kabul edilebilir; ölçüm kaydındaki yüzde 95 çizim süresi 66 ms'nin (saniyede 15 kare) altında |
+| Android | 30 dakika çalıştırın | Isınma ve pil kullanımı kabul edilebilir; ölçüm kaydında kare aralığının ortancası 66 ms'ye yakın (saniyede 15 kare), yüzde 95 değeri 100 ms'nin (saniyede 10 kare) altında |
 | iPhone simülatörü | Uygulamayı açın | Tam ekran, durum çubuğu yok; görüntü ekranın piksel boyutunda ve keskin |
 | iPhone simülatörü | Ana ekrana dönün veya telefonu kilitleyin, sonra uygulamaya dönün | Kayıtta "Çizim durdu", dönüşte yeni "Çizim başladı" gelir; arada işlemci kullanılmaz |
 | iPhone simülatörü | Telefonu yan çevirin | Yağmur yeni boyutta yeniden başlar; saat ve imza yerinde |
