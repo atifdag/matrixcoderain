@@ -145,9 +145,9 @@ Galaxy telefonlar için ayrı bir uygulamadır. Android ekran koruyucusu bu uygu
 - **Ana ekran:** Kısık, durgun bir yağmur resmi; simgeler ve yazılar okunur kalır.
 - **Ekran koruyucu:** Android ekran koruyucusunun aynısı; telefon şarjdayken ve boşta kaldığında saat ve imzayla tam ekran yağmur akar.
 - **Simgeler ve klasörler:** Yaygın uygulamaların simgeleri kendi şekliyle, saydam zeminde Matrix yeşili olarak çizilmiştir; arkadaki yağmuru duvar kâğıdı verir. Pakette klasörler için koyu yeşil bir zemin resmi de vardır.
-- **Renkler ve klavye:** Good Lock'un Theme Park modülüyle ana ekran resminden ve Matrix yeşilinden ayarlanır.
+- **Renkler, klavye, hızlı panel ve ses paneli:** Good Lock'un Theme Park modülüyle ana ekran resminden ve Matrix yeşilinden ayarlanır. Samsung bu parçaları yalnız kendi araçlarıyla kurar; tema uygulaması bunları kendisi uygulayamaz. Bu yüzden ayarlar aşağıda renk kodlarıyla adım adım yazılıdır.
 
-**Gerekenler:** One UI 6 (Android 14) veya sonrası. Simgeler, renkler ve klavye için Galaxy Store'dan **Good Lock** ve içinden **Theme Park** modülü.
+**Gerekenler:** One UI 6 (Android 14) veya sonrası. Simgeler, renkler, klavye ve paneller için Galaxy Store'dan **Good Lock** ve içinden **Theme Park** modülü.
 
 ### 1. Uygulamayı kurun
 
@@ -188,19 +188,21 @@ Uygulama kendi başlatıcı girişini kapatmışsa (ör. Microsoft SwiftKey) The
 
 Theme Park simgeleri setin kaydedildiği anda kopyalar ve uygulanmış seti üzerine kaydetmez. Yeni bir uygulama kurulunca veya tema uygulaması güncellenince yeni adla yeni bir set oluşturulup uygulanır.
 
-### 4. Renkler ve klavye
+### 4. Renkler, klavye ve paneller
 
 1. **Theme Park › Theme** bölümünde yeni tema oluşturulur. Resim olarak **Gallery › Albümler › Matrix** içinden `matrix-ana-ekran.png` seçilir ve **Next**'e basılır. Ana renk olarak yeşil seçilir, üstteki güneş düğmesiyle koyu moda geçilir. Kalem düğmesinde **On background** Matrix yeşili `#00FF46`, **On surface** açık yeşil `#D2FFD2` yapılır. Tema kaydedilip uygulanır.
 2. Uygulamadaki **Klavye resmini kaydet** düğmesi `matrix-klavye.png` dosyasını galeriye kaydeder. **Theme Park › Keyboard** bölümünde yeni klavye oluşturulur, güneş düğmesiyle koyu moda geçilir. Klavyenin sağındaki resim düğmesiyle **Galeri › Albümler › Matrix** içinden `matrix-klavye.png` arka plan yapılır. Soldaki büyük renk dairesiyle ana renk Matrix yeşili `#00FF46` yapılır. Klavyenin üstündeki kesikli daireler parça parça renk verir: tuş yazıları ve araç çubuğu simgeleri `#00FF46`, tuşlar yarı saydam siyah `CC000000` (yağmur tuşların arkasından görünür). Klavye kaydedilip uygulanır.
+3. **Theme Park › Quick panel** bölümünde yeni panel oluşturulur, güneş düğmesiyle koyu moda geçilir. Alttaki büyük renk dairesi siyah `000000` yapılır ve yanındaki önerilerden ikincisi (siyah) seçilir. Panelin üstündeki kesikli daireler: açık düğmenin simgesi `#00FF46`, kapalı düğmelerin simgeleri koyu yeşil `#00B034`, düğme kutuları koyu yeşil `#00331A`, panelin zemini yarı saydam koyu yeşil `CC0A1A0D`. Üstteki sayfa düğmesiyle ikinci sayfaya (bildirimler) geçilir: bildirim yazıları `#00FF46`, uygulama simgesinin zemini açık yeşil `#D2FFD2`. Panel kaydedilip uygulanır.
+4. **Theme Park › Volume panel** bölümünde yeni panel oluşturulur, koyu moda geçilir ve büyük renk dairesi `000000` yapılır. Kesikli daireler: başlık ve etkin ses çıkışının simgesi `#00FF46`, çubukların dolgusu koyu yeşil `#006622`, çubukların zemini yarı saydam koyu yeşil `80002A0E`, çubuklardaki simgeler açık yeşil `#D2FFD2`. Panel kaydedilip uygulanır.
 
-Theme Park teması uygulanınca ana ekran ve kilit ekranı duvar kâğıtları temanın resmiyle değişir, kilit ekranındaki yağmur durur ve simgeler Samsung'un simgelerine döner. Bu yüzden tema uygulandıktan sonra:
+Hızlı panel ve ses paneli duvar kâğıtlarına ve simgelere dokunmaz. Theme Park teması uygulanınca ana ekran ve kilit ekranı duvar kâğıtları temanın resmiyle değişir, kilit ekranındaki yağmur durur ve simgeler Samsung'un simgelerine döner. Bu yüzden tema uygulandıktan sonra:
 
 1. **Theme Park › Icon** bölümünde Matrix simge seti açılıp yeniden uygulanır.
 2. 2. bölümdeki **Ana ekrana kur** ve **Kilit ekranına kur** yinelenir.
 
 ### Kaldırma
 
-Önce Theme Park'ta Samsung'un varsayılan teması ve simgeleri seçilir, duvar kâğıdı değiştirilir. Sonra **Ayarlar › Uygulamalar** bölümünden **Matrix Tema** kaldırılır ya da bilgisayardan:
+Önce Theme Park'ta Samsung'un varsayılan teması, simgeleri, klavyesi ve panelleri seçilir, duvar kâğıdı değiştirilir. Sonra **Ayarlar › Uygulamalar** bölümünden **Matrix Tema** kaldırılır ya da bilgisayardan:
 
 ```bash
 adb uninstall com.atifdag.matrixcoderain.theme
