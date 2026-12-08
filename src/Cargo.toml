@@ -3,9 +3,9 @@
 # Bu dosya src/ içindedir; kaynak yolları bu klasöre göre yazılır.
 [package]
 name = "matrixcoderain"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
-rust-version = "1.98"
+rust-version = "1.100"
 license = "GPL-3.0-or-later"
 description = "Matrix - Kod Yağmuru ekran koruyucusu"
 repository = "https://github.com/atifdag/matrixcoderain"

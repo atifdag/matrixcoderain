@@ -43,18 +43,53 @@ if (releaseKey == null) {
     logger.warn("Yayın anahtarı bulunamadı ($releaseKeyFile); APK hata ayıklama anahtarıyla imzalanacak.")
 }
 
+// Rust kitaplığını derleyen NDK'nın en düşük sürümü. Bu sürüm veya daha yenisi
+// kuruluysa kurulu olanların en yenisi kullanılır. Hiçbiri kurulu değilse
+// Android Gradle eklentisi bu sürümü ister.
+val minimumNdk = "29.0.14206865"
+
+/** Android SDK klasörü: local.properties içindeki sdk.dir, yoksa ANDROID_HOME veya ANDROID_SDK_ROOT. */
+val sdkDirectory: File? =
+    (
+        rootDir.resolve("local.properties").takeIf { it.isFile }?.let { file ->
+            Properties().apply { file.inputStream().use { load(it) } }.getProperty("sdk.dir")
+        } ?: System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
+    )?.let(::File)
+
+/** "29.0.14206865" gibi bir sürümü sayılara ayırır; sayı olmayan bir parça varsa null. */
+fun versionParts(text: String): List<Int>? = text.split('.').map { it.toIntOrNull() ?: return null }
+
+/** İki sürümü parça parça karşılaştırır; eksik parçalar sıfır sayılır. */
+fun compareVersions(a: List<Int>, b: List<Int>): Int =
+    (0 until maxOf(a.size, b.size))
+        .map { a.getOrElse(it) { 0 } - b.getOrElse(it) { 0 } }
+        .firstOrNull { it != 0 } ?: 0
+
+/** Kurulu NDK'lardan en düşük sürümü karşılayan en yenisi; yoksa en düşük sürüm. */
+val ndkToUse: String = run {
+    val minimum = versionParts(minimumNdk) ?: error("NDK sürümü okunamadı: $minimumNdk")
+    sdkDirectory?.resolve("ndk")?.listFiles()
+        ?.filter { it.isDirectory }
+        ?.mapNotNull { dir -> versionParts(dir.name)?.let { dir.name to it } }
+        ?.filter { (_, parts) -> compareVersions(parts, minimum) >= 0 }
+        ?.maxWithOrNull { a, b -> compareVersions(a.second, b.second) }
+        ?.first
+        ?: minimumNdk
+}
+logger.info("Android NDK: $ndkToUse (en az $minimumNdk)")
+
 android {
     namespace = "com.atifdag.matrixcoderain"
     compileSdk = 36
-    // Rust kitaplığını derleyen NDK sürümü; değiştirilirse SDK'da kurulu olmalıdır.
-    ndkVersion = "29.0.14206865"
+    // Rust kitaplığını derleyen NDK; bkz. minimumNdk.
+    ndkVersion = ndkToUse
 
     defaultConfig {
         applicationId = "com.atifdag.matrixcoderain"
         // java.time ve donanım hızlandırmalı çizim için en az Android 8.
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = appVersion
         ndk {
             abiFilters += targetAbis

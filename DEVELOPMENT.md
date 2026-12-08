@@ -8,7 +8,7 @@ Derleme betikleri `tools/` klasöründedir; hangi klasörden çalıştırılırs
 
 ### Windows
 
-Rust 1.98 veya sonrası gerekir.
+Rust 1.100 veya sonrası gerekir.
 
 ```powershell
 ./tools/build.ps1
@@ -46,7 +46,7 @@ macOS 27'de Sistem Ayarları'ndaki önizleme, önizleme olarak işaretli küçü
 
 ### Linux
 
-Rust 1.98 veya sonrası ve bir C bağlayıcısı gerekir (Debian ve Ubuntu'da `build-essential`). Wayland, X11 ve xkbcommon kitaplıkları program çalışırken yüklenir; derleme için bunların geliştirme paketleri gerekmez.
+Rust 1.100 veya sonrası ve bir C bağlayıcısı gerekir (Debian ve Ubuntu'da `build-essential`). Wayland, X11 ve xkbcommon kitaplıkları program çalışırken yüklenir; derleme için bunların geliştirme paketleri gerekmez.
 
 ```bash
 ./tools/build.sh
@@ -88,7 +88,7 @@ Eklenti GNOME 50'de denenmiştir. Diğer sürümlerdeki yollar GNOME ve mutter k
 ### Android
 
 **Gerekenler:**
-- Android SDK: platform 36, NDK 29.0.14206865 ve platform-tools.
+- Android SDK: platform 36, NDK 29.0.14206865 veya sonrası ve platform-tools. Birden çok uygun NDK kuruluysa en yenisi kullanılır.
 - JDK 17 veya sonrası.
 - `cargo install cargo-ndk`.
 
@@ -247,7 +247,7 @@ cargo fmt --all             # Biçim
 cargo run -- /w             # Deneme penceresi
 ```
 
-Otomatik denetim yoktur. Bir değişiklik gönderilmeden önce `src/` klasöründe şunlar çalıştırılır. En düşük desteklenen Rust sürümü 1.98'dir; aynı komutlar `cargo +1.98.0` ile de denenebilir.
+Otomatik denetim yoktur. Bir değişiklik gönderilmeden önce `src/` klasöründe şunlar çalıştırılır. En düşük desteklenen Rust sürümü 1.100'dür (`Cargo.toml` içindeki `rust-version`); daha yeni sürümler de kullanılabilir.
 
 ```bash
 cargo fmt --all -- --check
