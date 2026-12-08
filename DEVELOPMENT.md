@@ -247,7 +247,7 @@ cargo fmt --all             # Biçim
 cargo run -- /w             # Deneme penceresi
 ```
 
-Bir değişiklik gönderilmeden önce `src/` klasöründe şunlar çalıştırılır. En düşük desteklenen Rust sürümü 1.100'dür (`Cargo.toml` içindeki `rust-version`); daha yeni sürümler de kullanılabilir.
+Otomatik denetim yoktur. Bir değişiklik gönderilmeden önce `src/` klasöründe şunlar çalıştırılır. En düşük desteklenen Rust sürümü 1.100'dür (`Cargo.toml` içindeki `rust-version`); daha yeni sürümler de kullanılabilir.
 
 ```bash
 cargo fmt --all -- --check
@@ -255,8 +255,6 @@ cargo clippy --all-targets --all-features --locked -- -D warnings
 cargo test --all-targets --all-features --locked
 cargo check --lib --no-default-features --features ffi --locked
 ```
-
-GitHub'da `.github/workflows/rust.yml` bu dört komutu Ubuntu 24.04'te güncel kararlı Rust sürümüyle çalıştırır; sürüm sabitlenmez. Yalnız Rust kaynakları (`src/*.rs`, `src/desktop/`), `Cargo.toml`, `Cargo.lock`, gömülü yazı tipleri veya iş akışının kendisi değiştiğinde başlar. Windows'a özel test ile Android, GNOME, macOS ve iPhone kabukları orada denetlenmez; onlar derlenerek ve cihazda denenir.
 
 Windows'ta ayrıca gerçek sürüm kitaplığı başka bir dilden çağrılarak bellek ve hata sınırı sınanır (depo kökünde):
 
@@ -342,7 +340,6 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | `src/ios/` | iPhone uygulaması. |
 | `assets/fonts/` | Programa gömülen yazı tipleri. |
 | `licenses/` | Üçüncü taraf parçaların lisansları: yazı tipleri, Rust kitaplıkları, Kotlin standart kitaplığı. Projenin kendi lisansı kökteki `LICENSE` dosyasındadır. |
-| `.github/workflows/rust.yml` | Rust denetimlerinin GitHub'da çalıştırılması. |
 | `tools/` | Derleme betikleri (`build.sh`, `build.ps1`), yazı tipi küçültme (`subset.py`), C bağlantısı denemesi (`ffi_host_test.ps1`) ve Rust lisans listesinin ayarı (`about.toml`, `about.hbs`). |
 | `build/` | Bütün çıktılar. Son çıktılar `windows/`, `macos/`, `linux/`, `gnome/`, `android/`, `ios/` klasörlerindedir ve depoya eklenir; Android ara dosyaları `gradle/` altındadır ve Git'e eklenmez. Cargo'nun ara dosyaları `src/target/` altındadır. |
 
