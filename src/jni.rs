@@ -60,6 +60,25 @@ pub extern "system" fn Java_com_atifdag_matrixcoderain_MatrixNative_setActive(
     ffi::matrix_set_active(handle as u64, u32::from(active))
 }
 
+/// Saatin ve imzanın çizilip çizilmeyeceğini belirler.
+#[no_mangle]
+pub extern "system" fn Java_com_atifdag_matrixcoderain_MatrixNative_setOverlays(
+    _env: *mut JNIEnv,
+    _this: jobject,
+    handle: jlong,
+    clock: jboolean,
+    credit: jboolean,
+) -> jint {
+    let mut flags = 0;
+    if clock {
+        flags |= ffi::OVERLAY_CLOCK;
+    }
+    if credit {
+        flags |= ffi::OVERLAY_CREDIT;
+    }
+    ffi::matrix_set_overlays(handle as u64, flags)
+}
+
 /// Geçen süreyi (mikrosaniye) ve ekrandaki saati verir.
 #[no_mangle]
 pub extern "system" fn Java_com_atifdag_matrixcoderain_MatrixNative_update(

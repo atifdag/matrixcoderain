@@ -66,6 +66,25 @@ pub struct Scene {
     drift_range: i32,
     /// Saat ve imzanın bu dakikaki kayması.
     drift: (i32, i32),
+    /// Saatin ve imzanın çizilip çizilmeyeceği; varsayılan ikisi de açık.
+    overlays: Overlays,
+}
+
+/// Yağmurun üstüne çizilen parçalar. Kilit ekranı duvar kâğıdı gibi saati
+/// sistemin gösterdiği yerlerde ikisi de kapatılır.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Overlays {
+    pub clock: bool,
+    pub credit: bool,
+}
+
+impl Default for Overlays {
+    fn default() -> Self {
+        Self {
+            clock: true,
+            credit: true,
+        }
+    }
 }
 
 impl Scene {
@@ -126,6 +145,7 @@ impl Scene {
             // 1080p'de 10, 4K'da 21 piksel; küçük önizlemede en az 2.
             drift_range: (h / 100).max(2),
             drift: (0, 0),
+            overlays: Overlays::default(),
         }
     }
 
@@ -133,6 +153,11 @@ impl Scene {
     pub fn set_time(&mut self, time: TimeOfDay) {
         self.drift = drift(time, self.drift_range);
         self.clock.update(time);
+    }
+
+    /// Saatin ve imzanın çizilip çizilmeyeceğini belirler.
+    pub fn set_overlays(&mut self, overlays: Overlays) {
+        self.overlays = overlays;
     }
 
     /// Çizimin yatay piksel sayısını verir.
@@ -191,18 +216,22 @@ impl Scene {
             }
         }
 
-        self.clock.blit(frame, fw, fh, self.drift);
-        // İmza alt kenarda durduğu için dikeyde yalnız yukarı kayar; ekrandan taşmaz.
-        let (dx, dy) = self.drift;
-        let range = self.drift_range;
-        blend_premultiplied(
-            frame,
-            fw,
-            fh,
-            self.credit_x + dx / 2,
-            self.credit_y + (dy - range) / 2,
-            ImageRef::from(&self.credit),
-        );
+        if self.overlays.clock {
+            self.clock.blit(frame, fw, fh, self.drift);
+        }
+        if self.overlays.credit {
+            // İmza alt kenarda durduğu için dikeyde yalnız yukarı kayar; ekrandan taşmaz.
+            let (dx, dy) = self.drift;
+            let range = self.drift_range;
+            blend_premultiplied(
+                frame,
+                fw,
+                fh,
+                self.credit_x + dx / 2,
+                self.credit_y + (dy - range) / 2,
+                ImageRef::from(&self.credit),
+            );
+        }
     }
 }
 

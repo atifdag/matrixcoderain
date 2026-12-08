@@ -27,6 +27,15 @@ int32_t matrix_create(uint32_t version, uint32_t width, uint32_t height,
 /* active: 1 çizimi başlatır, 0 durdurur. */
 int32_t matrix_set_active(uint64_t handle, uint32_t active);
 
+/* Yağmurun üstüne çizilen parçalar; matrix_set_overlays için bit değerleri. */
+#define MATRIX_OVERLAY_CLOCK 1u
+#define MATRIX_OVERLAY_CREDIT 2u
+
+/* Saatin ve imzanın çizilip çizilmeyeceğini belirler. Varsayılan ikisi de
+   açıktır. Saati sistemin gösterdiği yerlerde (ör. kilit ekranı) 0 verilir.
+   Tanımsız bit içeren değer kabul edilmez. */
+int32_t matrix_set_overlays(uint64_t handle, uint32_t flags);
+
 /* Geçen süreyi mikrosaniye olarak ve ekrandaki saati verir. */
 int32_t matrix_update(uint64_t handle, uint64_t elapsed_us,
     uint8_t hour, uint8_t minute, uint8_t second);

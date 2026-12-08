@@ -1,5 +1,8 @@
 //! Çizim sıklığını yağmurun ilerleyişinden ayırır; duraklamada geçen süreyi biriktirmez.
-use crate::{render::Scene, Error, Fonts, TimeOfDay};
+use crate::{
+    render::{Overlays, Scene},
+    Error, Fonts, TimeOfDay,
+};
 use std::{
     fmt,
     sync::Arc,
@@ -111,6 +114,8 @@ pub struct Engine {
     /// Son çizimin başladığı an. Durdurulup yeniden başlayınca silinir; aradaki
     /// süre kare aralığı sayılmaz.
     last_render: Option<Instant>,
+    /// Saat ve imza seçimi; boyut değişince yeni sahneye de uygulanır.
+    overlays: Overlays,
 }
 
 impl Engine {
@@ -129,6 +134,7 @@ impl Engine {
             render_times: Samples::new(),
             frame_intervals: Samples::new(),
             last_render: None,
+            overlays: Overlays::default(),
         })
     }
 
@@ -162,11 +168,19 @@ impl Engine {
         self.active = active;
     }
 
+    /// Saatin ve imzanın çizilip çizilmeyeceğini belirler. Yağmuru etkilemez;
+    /// motor dururken de çağrılabilir.
+    pub fn set_overlays(&mut self, overlays: Overlays) {
+        self.overlays = overlays;
+        self.scene.set_overlays(overlays);
+    }
+
     /// Yeni boyut için sahneyi baştan kurar. Boyut geçersizse mevcut sahne korunur.
     pub fn resize(&mut self, width: u32, height: u32) -> Result<(), Error> {
         validate_size(width, height)?;
         if self.size() != (width, height) {
             self.scene = Scene::new(width, height, &self.fonts, self.seed);
+            self.scene.set_overlays(self.overlays);
             self.pending = Duration::ZERO;
         }
         Ok(())

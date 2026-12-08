@@ -18,6 +18,7 @@ mod tests;
 
 pub use engine::{Engine, Stats};
 pub use glyphs::Fonts;
+pub use render::Overlays;
 
 use std::fmt;
 

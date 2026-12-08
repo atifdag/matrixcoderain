@@ -3,7 +3,7 @@
 //! Motorun bellek adresi dışarıya verilmez. Her motor bir kimlik numarasıyla
 //! tanınır; kapatılmış veya hiç oluşturulmamış kimlikler güvenle reddedilir.
 //! Çağrı sözleşmesi `matrix.h` dosyasında C diliyle de yazılıdır.
-use crate::{Engine, Error, Fonts, TimeOfDay};
+use crate::{Engine, Error, Fonts, Overlays, TimeOfDay};
 use std::{
     collections::HashMap,
     panic::{catch_unwind, AssertUnwindSafe},
@@ -13,8 +13,13 @@ use std::{
     time::Duration,
 };
 
-/// Çağrı sözleşmesinin sürümü. Sözleşme değişirse artırılır.
+/// Çağrı sözleşmesinin sürümü. Sözleşme değişirse artırılır; yalnız yeni
+/// işlev eklemek eski çağıranları etkilemediği için sürümü değiştirmez.
 pub const ABI_VERSION: u32 = 1;
+
+/// `matrix_set_overlays` için bit değerleri; `matrix.h` ile aynı olmalıdır.
+pub(crate) const OVERLAY_CLOCK: u32 = 1;
+pub(crate) const OVERLAY_CREDIT: u32 = 2;
 
 // Sonuç kodları; `matrix.h` dosyasındaki açıklamayla aynı olmalıdır.
 /// Başarılı.
@@ -174,6 +179,24 @@ pub extern "C" fn matrix_set_active(handle: u64, active: u32) -> i32 {
         }
         with_engine(handle, |i| {
             i.engine.set_active(active == 1);
+            Ok(())
+        })
+    })
+}
+
+/// Saat (bit 0, `OVERLAY_CLOCK`) ve imza (bit 1, `OVERLAY_CREDIT`) çizimini
+/// açar veya kapatır. Tanımsız bit içeren değer kabul edilmez.
+#[no_mangle]
+pub extern "C" fn matrix_set_overlays(handle: u64, flags: u32) -> i32 {
+    boundary(|| {
+        if flags & !(OVERLAY_CLOCK | OVERLAY_CREDIT) != 0 {
+            return Err(ARGUMENT);
+        }
+        with_engine(handle, |i| {
+            i.engine.set_overlays(Overlays {
+                clock: flags & OVERLAY_CLOCK != 0,
+                credit: flags & OVERLAY_CREDIT != 0,
+            });
             Ok(())
         })
     })
@@ -357,6 +380,17 @@ mod tests {
         );
         assert_eq!(matrix_set_active(0, 1), HANDLE);
         assert_eq!(boundary(|| panic!("deneme hatası")), INTERNAL);
+    }
+
+    /// Saat ve imza bitleri kabul edilmeli; tanımsız bit ve geçersiz kimlik reddedilmeli.
+    #[test]
+    fn overlay_flags() {
+        let id = create();
+        assert_eq!(matrix_set_overlays(id, 0), OK);
+        assert_eq!(matrix_set_overlays(id, OVERLAY_CLOCK | OVERLAY_CREDIT), OK);
+        assert_eq!(matrix_set_overlays(id, 4), ARGUMENT);
+        assert_eq!(matrix_destroy(id), OK);
+        assert_eq!(matrix_set_overlays(id, 0), HANDLE);
     }
 
     /// Boyut değişikliğinden sonra çizim yeni boyuta göre yapılmalı.

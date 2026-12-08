@@ -1,5 +1,5 @@
 //! Aynı girdilerin aynı sonucu verdiğini ve duraklamada iş yapılmadığını sınar.
-use crate::{Engine, Error, Fonts, TimeOfDay};
+use crate::{Engine, Error, Fonts, Overlays, TimeOfDay};
 use std::time::{Duration, Instant};
 
 /// 160x120 boyutunda, sabit başlangıç sayılı ve çalışır durumda bir motor.
@@ -183,4 +183,48 @@ fn embedded_fonts_cover_rain_and_keyboard() {
             "imzada {character} eksik"
         );
     }
+}
+
+/// Saat ve imza kapatılınca yalnız yağmur çizilmeli. Seçim boyut
+/// değişikliğinden sonra da sürmeli; kilit ekranında saati sistem gösterir.
+#[test]
+fn overlays_can_be_hidden_and_survive_resize() {
+    const NONE: Overlays = Overlays {
+        clock: false,
+        credit: false,
+    };
+    /// Verilen seçim ve saatle, aynı yağmurun görüntüsü.
+    fn picture(overlays: Overlays, time: TimeOfDay) -> Vec<u32> {
+        let mut e = engine();
+        e.set_overlays(overlays);
+        e.update(Duration::from_millis(400), time);
+        frame(&mut e)
+    }
+    let noon = TimeOfDay::new(12, 34, 56).unwrap();
+    let night = TimeOfDay::new(3, 21, 9).unwrap();
+    // Yağmur saate bağlı değildir: saat ve imza kapalıyken saatin değişmesi
+    // görüntüyü değiştirmemeli. Açıkken değiştirmeli.
+    assert_eq!(picture(NONE, noon), picture(NONE, night));
+    assert_ne!(
+        picture(Overlays::default(), noon),
+        picture(Overlays::default(), night)
+    );
+    // Yalnız imza açıkken de görüntü yağmurdan farklıdır.
+    let credit_only = Overlays {
+        clock: false,
+        credit: true,
+    };
+    assert_ne!(picture(credit_only, noon), picture(NONE, noon));
+
+    let time = noon;
+    let mut hidden = engine();
+    hidden.set_overlays(NONE);
+    hidden.resize(200, 150).unwrap();
+    let mut fresh = Engine::new(200, 150, Fonts::embedded().unwrap(), 81).unwrap();
+    fresh.set_active(true);
+    fresh.set_overlays(NONE);
+    for e in [&mut hidden, &mut fresh] {
+        e.update(Duration::from_secs(2), time);
+    }
+    assert_eq!(frame(&mut hidden), frame(&mut fresh));
 }
