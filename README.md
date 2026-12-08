@@ -165,6 +165,8 @@ Uygulama listesinde **Matrix Tema** görünür. Adımlar bu uygulamanın ekranı
 2. **Kilit ekranına kur:** Açılan duvar kâğıdı ekranında **Kilit ekranı** seçilir. Ana ekran da seçilirse yağmur ana ekranda akmaz; kilit açılınca son kare kısılmış olarak kalır.
 3. **Ekran koruyucu ayarlarını aç:** Listeden **Matrix - Ekran Koruyucu** seçilir. Aynı sayfadaki önizleme ile hemen denenebilir.
 
+Tema uygulaması güncellenince sistem kilit ekranındaki canlı duvar kâğıdını kaldırır; güncellemeden sonra **Kilit ekranına kur** yinelenir.
+
 ### 3. Simgeler
 
 Simgeler tema uygulamasının içindedir; ayrı paket veya bilgisayar gerekmez.
@@ -188,10 +190,13 @@ Theme Park simgeleri setin kaydedildiği anda kopyalar ve uygulanmış seti üze
 
 ### 4. Renkler ve klavye
 
-1. **Theme Park › Theme** bölümünde yeni tema oluşturulur ve resim olarak galeriden `matrix-ana-ekran.png` seçilir. Theme Park renkleri resimden alır; vurgu rengi Matrix yeşili `#00FF46` yapılır.
-2. **Theme Park › Keyboard** bölümünde klavye renkleri ayarlanır: arka plan ve tuşlar siyah `#000000`, tuş yazıları Matrix yeşili `#00FF46`, basılı tuş açık yeşil `#D2FFD2`. Uygulamadaki **Klavye resmini kaydet** düğmesi, arka plan resmi için `matrix-klavye.png` dosyasını galeriye kaydeder.
+1. **Theme Park › Theme** bölümünde yeni tema oluşturulur. Resim olarak **Gallery › Albümler › Matrix** içinden `matrix-ana-ekran.png` seçilir ve **Next**'e basılır. Ana renk olarak yeşil seçilir, üstteki güneş düğmesiyle koyu moda geçilir. Kalem düğmesinde **On background** Matrix yeşili `#00FF46`, **On surface** açık yeşil `#D2FFD2` yapılır. Tema kaydedilip uygulanır.
+2. Uygulamadaki **Klavye resmini kaydet** düğmesi `matrix-klavye.png` dosyasını galeriye kaydeder. **Theme Park › Keyboard** bölümünde yeni klavye oluşturulur, güneş düğmesiyle koyu moda geçilir. Klavyenin sağındaki resim düğmesiyle **Galeri › Albümler › Matrix** içinden `matrix-klavye.png` arka plan yapılır. Soldaki büyük renk dairesiyle ana renk Matrix yeşili `#00FF46` yapılır. Klavyenin üstündeki kesikli daireler parça parça renk verir: tuş yazıları ve araç çubuğu simgeleri `#00FF46`, tuşlar yarı saydam siyah `CC000000` (yağmur tuşların arkasından görünür). Klavye kaydedilip uygulanır.
 
-Theme Park teması uygulanınca ana ekran ve kilit ekranı duvar kâğıtları temanın resmiyle değişir ve kilit ekranındaki yağmur durur. Bu yüzden tema uygulandıktan sonra 2. bölümdeki **Ana ekrana kur** ve **Kilit ekranına kur** yinelenir.
+Theme Park teması uygulanınca ana ekran ve kilit ekranı duvar kâğıtları temanın resmiyle değişir, kilit ekranındaki yağmur durur ve simgeler Samsung'un simgelerine döner. Bu yüzden tema uygulandıktan sonra:
+
+1. **Theme Park › Icon** bölümünde Matrix simge seti açılıp yeniden uygulanır.
+2. 2. bölümdeki **Ana ekrana kur** ve **Kilit ekranına kur** yinelenir.
 
 ### Kaldırma
 
