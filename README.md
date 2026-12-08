@@ -16,18 +16,18 @@ Kuruluma hazır paketler depodaki `build/` klasöründedir. Depoyu GitHub'da **C
 
 | Platform | Nasıl çalışır | Hazır paket |
 |---|---|---|
-| Windows 10/11 | Sistem ayarlarından seçilen ekran koruyucu; çoklu ekran ve küçük önizleme | [build/windows](build/windows): `Matrix - Kod Yağmuru.scr` |
-| macOS 11 ve sonrası | Sistem Ayarları'ndan seçilen ekran koruyucu; Apple ve Intel işlemciler | [build/macos](build/macos): `Matrix - Kod Yağmuru.saver` |
-| Ubuntu 24.04 ve 26.04 (GNOME 46–50) | GNOME eklentisi; boşta kalınca tam ekran açılır, karartma ve kilit GNOME'da kalır | [build/gnome](build/gnome): `matrixcoderain@atifdag.github.io.shell-extension.zip` |
-| Ubuntu 22.04 ve Debian 12 (GNOME 42–44) | Aynı GNOME eklentisi, bu sürümler için ayrı paket | [build/gnome](build/gnome): `matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip` |
-| Xfce gibi diğer Linux masaüstleri (Xorg) | xscreensaver'ın ekran koruyucusu; kilidi xscreensaver yönetir. Ubuntu 22.04, Debian 12 ve sonrası | [build/linux](build/linux): `matrixcoderain` |
+| Windows 10/11 | Sistem ayarlarından seçilen ekran koruyucu; çoklu ekran ve küçük önizleme | [build/windows-screensaver](build/windows-screensaver): `Matrix - Kod Yağmuru.scr` |
+| macOS 11 ve sonrası | Sistem Ayarları'ndan seçilen ekran koruyucu; Apple ve Intel işlemciler | [build/macos-screensaver](build/macos-screensaver): `Matrix - Kod Yağmuru.saver` |
+| Ubuntu 24.04 ve 26.04 (GNOME 46–50) | GNOME eklentisi; boşta kalınca tam ekran açılır, karartma ve kilit GNOME'da kalır | [build/linux-screensaver](build/linux-screensaver): `matrixcoderain@atifdag.github.io.shell-extension.zip` |
+| Ubuntu 22.04 ve Debian 12 (GNOME 42–44) | Aynı GNOME eklentisi, bu sürümler için ayrı paket | [build/linux-screensaver](build/linux-screensaver): `matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip` |
+| Xfce gibi diğer Linux masaüstleri (Xorg) | xscreensaver'ın ekran koruyucusu; kilidi xscreensaver yönetir. Ubuntu 22.04, Debian 12 ve sonrası | [build/linux-screensaver](build/linux-screensaver): `matrixcoderain` |
 | Diğer Wayland masaüstleri (ör. KDE) | Desteklenmiyor. Bu masaüstleri ekran koruyucuyu kendileri çizer. | — |
-| Android 8 ve sonrası | Sistemin ekran koruyucu listesinde görünür; şarjda ve boştayken çalışır | [build/android](build/android): `matrixcoderain.apk` |
-| iPhone (iOS 15 ve sonrası) | Ekran koruyucu değil; açıkken yağmuru ve saati gösteren uygulama. Kendi Apple hesabınızla imzalanarak kurulur. | [build/ios](build/ios): `matrixcoderain.ipa` |
+| Android 8 ve sonrası | Sistemin ekran koruyucu listesinde görünür; şarjda ve boştayken çalışır | [build/android-screensaver](build/android-screensaver): `matrixcoderain.apk` |
+| iPhone (iOS 15 ve sonrası) | Ekran koruyucu değil; açıkken yağmuru ve saati gösteren uygulama. Kendi Apple hesabınızla imzalanarak kurulur. | [build/ios-screensaver](build/ios-screensaver): `matrixcoderain.ipa` |
 
 ## Windows
 
-1. `build/windows/Matrix - Kod Yağmuru.scr` dosyasını kalıcı bir klasöre koyun. Dosya sonradan taşınırsa Windows onu bulamaz.
+1. `build/windows-screensaver/Matrix - Kod Yağmuru.scr` dosyasını kalıcı bir klasöre koyun. Dosya sonradan taşınırsa Windows onu bulamaz.
 2. Dosyaya sağ tıklayıp **Yükle**'yi seçin. Ekran koruyucu ayarları bu seçimle açılır.
 3. Dönüşte parola istenmesi için aynı pencerede **Devam edildiğinde oturum açma ekranını göster** seçeneğini işaretleyin.
 
@@ -39,7 +39,7 @@ Kaldırmak için ekran koruyucu ayarlarında **(Yok)** ya da başka bir ekran ko
 
 ## macOS
 
-`build/macos/Matrix - Kod Yağmuru.saver` paketine çift tıklayın; macOS kurmayı önerir. Ardından **Sistem Ayarları › Ekran Koruyucu** bölümünden seçin. Yeni macOS sürümlerinde bu bölüm **Sistem Ayarları › Duvar Kâğıdı › Ekran Koruyucu…** altındadır; orada **Özel** işaretlenip **Matrix - Kod Yağmuru** seçilir.
+`build/macos-screensaver/Matrix - Kod Yağmuru.saver` paketine çift tıklayın; macOS kurmayı önerir. Ardından **Sistem Ayarları › Ekran Koruyucu** bölümünden seçin. Yeni macOS sürümlerinde bu bölüm **Sistem Ayarları › Duvar Kâğıdı › Ekran Koruyucu…** altındadır; orada **Özel** işaretlenip **Matrix - Kod Yağmuru** seçilir.
 
 Ekran koruyucunun başlama süresi, **Sistem Ayarları › Kilitli Ekran** bölümündeki ekranı kapatma süresinden kısa olmalıdır; aksi halde ekran, ekran koruyucu başlamadan kararır. Dönüşte parola istenmesi de aynı bölümden ayarlanır.
 
@@ -67,7 +67,7 @@ GNOME 45 ve GNOME 41 ile öncesi desteklenmez.
 1. Sisteminize uyan paketi kurun (örnekte Ubuntu 24.04 ve 26.04 paketi):
 
    ```bash
-   gnome-extensions install --force build/gnome/matrixcoderain@atifdag.github.io.shell-extension.zip
+   gnome-extensions install --force build/linux-screensaver/matrixcoderain@atifdag.github.io.shell-extension.zip
    ```
 
 2. Oturumu kapatıp yeniden açın. GNOME yeni eklentileri ancak oturum açılırken yükler.
@@ -94,7 +94,7 @@ sudo apt-get install xscreensaver
 1. Programı komut yolundaki bir klasöre kopyalayın. `~/.local/bin` klasörü yeni oluşturulduysa komut yoluna girmesi için oturumu kapatıp açın.
 
    ```bash
-   install -D -m 755 build/linux/matrixcoderain ~/.local/bin/matrixcoderain
+   install -D -m 755 build/linux-screensaver/matrixcoderain ~/.local/bin/matrixcoderain
    ```
 
 2. `xscreensaver-settings`'i açın, herhangi bir ayarı (ör. **Blank After**) değiştirip pencereyi kapatın. Ayar dosyası `~/.xscreensaver` ancak bu ilk değişiklikte oluşur.
@@ -118,10 +118,10 @@ rm ~/.local/bin/matrixcoderain
 
 ## Android
 
-`build/android/matrixcoderain.apk` dosyasını telefona aktarıp açın; Android, bilinmeyen kaynaktan kurulum için bir kez izin ister. Bilgisayardan kurmak için:
+`build/android-screensaver/matrixcoderain.apk` dosyasını telefona aktarıp açın; Android, bilinmeyen kaynaktan kurulum için bir kez izin ister. Bilgisayardan kurmak için:
 
 ```bash
-adb install -r build/android/matrixcoderain.apk
+adb install -r build/android-screensaver/matrixcoderain.apk
 ```
 
 Samsung Galaxy cihazlarda **Ayarlar › Ekran › Ekran koruyucu** bölümünden **Matrix - Kod Yağmuru** seçilir. Aynı sayfadaki önizleme ile hemen denenebilir. Uygulama simgesi bu ayar sayfasını açan küçük bir bilgi ekranı gösterir.
@@ -140,7 +140,7 @@ adb uninstall com.atifdag.matrixcoderain
 
 iOS, uygulamaların ekran koruyucu olmasına ve kilit ekranında çizim yapmasına izin vermez. Bu yüzden iPhone'da Matrix - Kod Yağmuru, açıkken yağmuru ve saati tam ekran gösteren bir uygulamadır; açık kaldığı sürece ekran kararmaz. Ana ekrana dönünce veya telefon kilitlenince çizim durur. Şarjdayken masada saat olarak kullanılabilir.
 
-iPhone, Android'deki gibi dosyayı açarak kurmaya izin vermez; her uygulama bir Apple hesabıyla imzalanmalıdır. `build/ios/matrixcoderain.ipa` imzasızdır ve sizin Apple hesabınızla imzalayan bir araçla kurulur. Ücretsiz bir Apple hesabı yeter; Mac gerekmez.
+iPhone, Android'deki gibi dosyayı açarak kurmaya izin vermez; her uygulama bir Apple hesabıyla imzalanmalıdır. `build/ios-screensaver/matrixcoderain.ipa` imzasızdır ve sizin Apple hesabınızla imzalayan bir araçla kurulur. Ücretsiz bir Apple hesabı yeter; Mac gerekmez.
 
 1. Bilgisayara [Sideloadly](https://sideloadly.io) veya [AltStore](https://altstore.io) kurun. İkisi de Windows'ta ve macOS'ta çalışır.
 2. iPhone'u kabloyla bilgisayara bağlayın. `matrixcoderain.ipa` dosyasını araca verin ve Apple hesabınızla giriş yapın; araç uygulamayı imzalayıp telefona kurar.

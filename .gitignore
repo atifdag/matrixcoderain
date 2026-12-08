@@ -1,17 +1,23 @@
 # Ara derleme dosyaları. Son çıktılar build/<platform> altında Git'e eklenir.
 /src/target/
 /build/gradle/
+/build/gradle-theme/
 *.pdb
 *.rs.bk
 rustc-ice-*.txt
 **/mutants.out*/
 
 # Android Studio ve Gradle'ın proje klasöründe tuttuğu önbellek ve yerel ayarlar.
-/src/android/.gradle/
-/src/android/.kotlin/
-/src/android/build/
-/src/android/.idea/
-/src/android/local.properties
+/src/android-screensaver/.gradle/
+/src/android-screensaver/.kotlin/
+/src/android-screensaver/build/
+/src/android-screensaver/.idea/
+/src/android-screensaver/local.properties
+/src/android-theme/.gradle/
+/src/android-theme/.kotlin/
+/src/android-theme/build/
+/src/android-theme/.idea/
+/src/android-theme/local.properties
 
 # macOS Finder'ın klasör ayarları.
 .DS_Store

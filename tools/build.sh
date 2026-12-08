@@ -3,13 +3,13 @@
 #
 # Kullanım:
 #   ./tools/build.sh            Bu sistemin çıktısı
-#                               macOS: .saver ekran koruyucusu -> build/macos
-#                               Linux: xscreensaver programı   -> build/linux
+#                               macOS: .saver ekran koruyucusu -> build/macos-screensaver
+#                               Linux: xscreensaver programı   -> build/linux-screensaver
 #   ./tools/build.sh gnome      GNOME Shell eklentisi: GNOME 46–50 ve
-#                               GNOME 42–44 paketi (Linux'ta)   -> build/gnome
-#   ./tools/build.sh android    Android uygulaması             -> build/android
+#                               GNOME 42–44 paketi (Linux'ta)   -> build/linux-screensaver
+#   ./tools/build.sh android    Android uygulaması             -> build/android-screensaver
 #   ./tools/build.sh ios        iPhone uygulaması: simülatör paketi ve
-#                               telefon için imzasız .ipa (macOS'ta) -> build/ios
+#                               telefon için imzasız .ipa (macOS'ta) -> build/ios-screensaver
 #
 # Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src/target ve
 # build/gradle altında kalır.
@@ -32,7 +32,7 @@ fail() {
 build_macos() {
   local targets=(aarch64-apple-darwin x86_64-apple-darwin)
   local work=src/target/macos
-  local bundle="build/macos/$app_name.saver"
+  local bundle="build/macos-screensaver/$app_name.saver"
   local libs=()
   export MACOSX_DEPLOYMENT_TARGET=11.0
 
@@ -50,11 +50,11 @@ build_macos() {
   # kitaplığının kullanılmayan kodu atılır; paket yarıdan fazla küçülür.
   clang -bundle -fobjc-arc -O2 -Wall \
     -arch arm64 -arch x86_64 -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" \
-    -I src src/macos/MatrixSaverView.m "$work/libmatrix_core.a" \
+    -I src src/macos-screensaver/MatrixSaverView.m "$work/libmatrix_core.a" \
     -framework ScreenSaver -framework Cocoa -framework QuartzCore -framework IOSurface \
     -Wl,-dead_strip -Wl,-x -Wl,-exported_symbol,'_OBJC_CLASS_$_MatrixKodYagmuruView' \
     -o "$bundle/Contents/MacOS/MatrixKodYagmuru"
-  sed "s/@VERSION@/$version/g" src/macos/Info.plist >"$bundle/Contents/Info.plist"
+  sed "s/@VERSION@/$version/g" src/macos-screensaver/Info.plist >"$bundle/Contents/Info.plist"
   # Apple işlemcili Mac'ler imzasız kodu yüklemez; yerel imza bu Mac için yeterlidir.
   codesign --force --sign - "$bundle"
   printf 'Hazır: %s\n' "$PWD/$bundle"
@@ -88,28 +88,28 @@ check_glibc() {
 # Linux programı: xscreensaver'ın verdiği pencereye çizer.
 build_linux() {
   build_linux_program
-  mkdir -p build/linux
-  cp src/target/release/matrixcoderain build/linux/matrixcoderain
-  printf 'Hazır: %s\n' "$PWD/build/linux"
+  mkdir -p build/linux-screensaver
+  cp src/target/release/matrixcoderain build/linux-screensaver/matrixcoderain
+  printf 'Hazır: %s\n' "$PWD/build/linux-screensaver"
 }
 
 # GNOME Shell eklentisi: Linux programı eklentinin içine konur; eklenti onu
 # bilgisayar boşta kalınca başlatır. GNOME 45'te eklenti biçimi değiştiği için
 # iki paket çıkar:
-# - GNOME 46–50 (ör. Ubuntu 24.04 ve 26.04): src/gnome
-# - GNOME 42–44 (ör. Ubuntu 22.04, Debian 12): src/gnome/legacy
+# - GNOME 46–50 (ör. Ubuntu 24.04 ve 26.04): src/linux-screensaver/gnome
+# - GNOME 42–44 (ör. Ubuntu 22.04, Debian 12): src/linux-screensaver/gnome/legacy
 build_gnome() {
   command -v zip >/dev/null || fail "zip bulunamadı."
   command -v glib-compile-schemas >/dev/null || fail "glib-compile-schemas bulunamadı (Debian ve Ubuntu'da libglib2.0-bin)."
   build_linux_program
-  mkdir -p build/gnome
-  pack_gnome src/gnome matrixcoderain@atifdag.github.io.shell-extension.zip
+  mkdir -p build/linux-screensaver
+  pack_gnome src/linux-screensaver/gnome matrixcoderain@atifdag.github.io.shell-extension.zip
   # GNOME 44 öncesi ayar şemasını kendisi derlemez; derlenmiş şema pakete konur.
-  pack_gnome src/gnome/legacy matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip compile
-  printf 'Hazır: %s\n' "$PWD/build/gnome"
+  pack_gnome src/linux-screensaver/gnome/legacy matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip compile
+  printf 'Hazır: %s\n' "$PWD/build/linux-screensaver"
 }
 
-# Bir eklenti paketini build/gnome altına yazar. Girdiler: eklentinin kaynak
+# Bir eklenti paketini build/linux-screensaver altına yazar. Girdiler: eklentinin kaynak
 # klasörü, paketin adı ve ayar şemasının derlenip derlenmeyeceği.
 pack_gnome() {
   local source=$1 name=$2 compile=${3:-} work
@@ -118,13 +118,13 @@ pack_gnome() {
   work="$(mktemp -d)"
   mkdir -p "$work/schemas"
   cp "$source/extension.js" "$source/prefs.js" src/target/release/matrixcoderain "$work/"
-  cp src/gnome/schemas/*.gschema.xml "$work/schemas/"
+  cp src/linux-screensaver/gnome/schemas/*.gschema.xml "$work/schemas/"
   sed "s/@VERSION@/$version/g" "$source/metadata.json" >"$work/metadata.json"
   [ -z "$compile" ] || glib-compile-schemas "$work/schemas"
   chmod 644 "$work"/*.js "$work/metadata.json" "$work"/schemas/*
   chmod 755 "$work/matrixcoderain" "$work/schemas"
-  rm -f "build/gnome/$name"
-  (cd "$work" && zip -qrX "$OLDPWD/build/gnome/$name" .)
+  rm -f "build/linux-screensaver/$name"
+  (cd "$work" && zip -qrX "$OLDPWD/build/linux-screensaver/$name" .)
   rm -rf "$work"
 }
 
@@ -133,8 +133,8 @@ pack_gnome() {
 build_android() {
   command -v cargo-ndk >/dev/null || fail "cargo-ndk bulunamadı. Kurulum: cargo install cargo-ndk"
   rustup target add aarch64-linux-android x86_64-linux-android
-  sh src/android/gradlew -p src/android deliverApk
-  printf 'Hazır: %s\n' "$PWD/build/android"
+  sh src/android-screensaver/gradlew -p src/android-screensaver deliverApk
+  printf 'Hazır: %s\n' "$PWD/build/android-screensaver"
 }
 
 # iPhone uygulaması: Rust kitaplığı simülatör ve telefon için ayrı derlenir,
@@ -148,15 +148,15 @@ build_ios() {
   export IPHONEOS_DEPLOYMENT_TARGET=15.0
 
   rustup target add aarch64-apple-ios-sim aarch64-apple-ios
-  build_ios_app aarch64-apple-ios-sim iphonesimulator -simulator iPhoneSimulator "build/ios/$app_name.app"
+  build_ios_app aarch64-apple-ios-sim iphonesimulator -simulator iPhoneSimulator "build/ios-screensaver/$app_name.app"
 
   # .ipa içindeki klasör adı Türkçe harf taşımaz; Windows'taki kurulum
   # araçları böyle adları bozabilir. Telefonda görünen ad Info.plist'tedir.
   rm -rf "$payload"
   build_ios_app aarch64-apple-ios iphoneos "" iPhoneOS "$payload/MatrixKodYagmuru.app"
-  rm -f build/ios/matrixcoderain.ipa
-  (cd "$payload/.." && zip -qrX "$OLDPWD/build/ios/matrixcoderain.ipa" Payload)
-  printf 'Hazır: %s\n' "$PWD/build/ios"
+  rm -f build/ios-screensaver/matrixcoderain.ipa
+  (cd "$payload/.." && zip -qrX "$OLDPWD/build/ios-screensaver/matrixcoderain.ipa" Payload)
+  printf 'Hazır: %s\n' "$PWD/build/ios-screensaver"
 }
 
 # Bir iPhone .app paketi derler. Girdiler: Rust hedefi, Apple SDK'sı, clang
@@ -169,11 +169,11 @@ build_ios_app() {
   mkdir -p "$app"
   xcrun --sdk "$sdk" clang -fobjc-arc -O2 -Wall \
     -target "arm64-apple-ios$IPHONEOS_DEPLOYMENT_TARGET$suffix" \
-    -I src src/ios/MatrixApp.m "src/target/$target/release/libmatrix_core.a" \
+    -I src src/ios-screensaver/MatrixApp.m "src/target/$target/release/libmatrix_core.a" \
     -framework UIKit -framework CoreGraphics -framework QuartzCore -framework IOSurface \
     -Wl,-dead_strip -o "$app/MatrixKodYagmuru"
   sed -e "s/@VERSION@/$version/g" -e "s/@MINIMUM_OS@/$IPHONEOS_DEPLOYMENT_TARGET/g" \
-    -e "s/@PLATFORM@/$platform/g" src/ios/Info.plist >"$app/Info.plist"
+    -e "s/@PLATFORM@/$platform/g" src/ios-screensaver/Info.plist >"$app/Info.plist"
   # Simülatör yerel imzayla yetinir. Telefonda kurulum aracı bu imzayı
   # kullanıcının Apple hesabıyla yapılan imzayla değiştirir.
   codesign --force --sign - "$app"

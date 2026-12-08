@@ -1,7 +1,7 @@
 // Matrix - Kod Yağmuru: Android ekran koruyucu uygulaması.
 //
 // Rust kitaplığını cargo-ndk ile derler, APK'ya ekler, yayın anahtarıyla
-// imzalar ve son APK'yı depo kökündeki build/android klasörüne kopyalar. Kotlin desteği Android Gradle
+// imzalar ve son APK'yı depo kökündeki build/android-screensaver klasörüne kopyalar. Kotlin desteği Android Gradle
 // eklentisinin içindedir; ayrıca Kotlin eklentisi gerekmez.
 import java.util.Properties
 import javax.inject.Inject
@@ -177,12 +177,12 @@ androidComponents {
     }
 }
 
-// Son APK'yı depo kökündeki build/android klasörüne kopyalar.
+// Son APK'yı depo kökündeki build/android-screensaver klasörüne kopyalar.
 tasks.register<Copy>("deliverApk") {
     dependsOn("assembleRelease")
     from(layout.buildDirectory.dir("outputs/apk/release")) {
         include("*.apk")
         rename { "matrixcoderain.apk" }
     }
-    into(repoRoot.resolve("build/android"))
+    into(repoRoot.resolve("build/android-screensaver"))
 }

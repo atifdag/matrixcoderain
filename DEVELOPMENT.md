@@ -27,9 +27,9 @@ Xcode komut satırı araçları ve Rust gerekir.
 Rust kitaplığı Apple ve Intel işlemciler için ayrı derlenip `lipo` ile birleştirilir. Paket şu komutlarla denetlenir:
 
 ```bash
-plutil -lint "build/macos/Matrix - Kod Yağmuru.saver/Contents/Info.plist"
-lipo -info "build/macos/Matrix - Kod Yağmuru.saver/Contents/MacOS/MatrixKodYagmuru"
-codesign --verify --strict --verbose "build/macos/Matrix - Kod Yağmuru.saver"
+plutil -lint "build/macos-screensaver/Matrix - Kod Yağmuru.saver/Contents/Info.plist"
+lipo -info "build/macos-screensaver/Matrix - Kod Yağmuru.saver/Contents/MacOS/MatrixKodYagmuru"
+codesign --verify --strict --verbose "build/macos-screensaver/Matrix - Kod Yağmuru.saver"
 ```
 
 Paket yerel olarak imzalanır; yalnız onu derleyen Mac'te sorunsuz açılır. Başka bir Mac'e dağıtmak için Apple geliştirici imzası gerekir.
@@ -64,14 +64,14 @@ Linux'ta, GNOME kurulu olmasa da (ör. WSL); `zip` ve `glib-compile-schemas` (`l
 ./tools/build.sh gnome
 ```
 
-Linux programı derlenir ve eklentiyle birlikte `build/gnome` altındaki iki pakete konur. GNOME 45'te eklenti biçimi değiştiği (ESM) için tek paket bütün sürümlerde yüklenmez:
+Linux programı derlenir ve eklentiyle birlikte `build/linux-screensaver` altındaki iki pakete konur. GNOME 45'te eklenti biçimi değiştiği (ESM) için tek paket bütün sürümlerde yüklenmez:
 
 | Paket | GNOME | Kaynak |
 |---|---|---|
-| `matrixcoderain@atifdag.github.io.shell-extension.zip` | 46–50 | `src/gnome/` |
-| `matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip` | 42–44 | `src/gnome/legacy/` |
+| `matrixcoderain@atifdag.github.io.shell-extension.zip` | 46–50 | `src/linux-screensaver/gnome/` |
+| `matrixcoderain@atifdag.github.io.gnome-42-44.shell-extension.zip` | 42–44 | `src/linux-screensaver/gnome/legacy/` |
 
-Eklentinin kaynakları: `extension.js` boşta kalmayı izler ve programı yönetir, `prefs.js` ayar penceresidir, `src/gnome/schemas/` iki paketin ortak ayar şemasıdır. Sürüm numarası `metadata.json` dosyasına derlemede yazılır. `legacy/` klasörü GNOME 45 öncesinin `imports` biçimiyle yazılmış kopyadır; davranış değişikliği iki klasöre birlikte yapılır. GNOME 44 ve sonrası ayar şemasını kurulumda kendisi derler; GNOME 42–44 paketine derlenmiş şema (`gschemas.compiled`) da konur.
+Eklentinin kaynakları: `extension.js` boşta kalmayı izler ve programı yönetir, `prefs.js` ayar penceresidir, `src/linux-screensaver/gnome/schemas/` iki paketin ortak ayar şemasıdır. Sürüm numarası `metadata.json` dosyasına derlemede yazılır. `legacy/` klasörü GNOME 45 öncesinin `imports` biçimiyle yazılmış kopyadır; davranış değişikliği iki klasöre birlikte yapılır. GNOME 44 ve sonrası ayar şemasını kurulumda kendisi derler; GNOME 42–44 paketine derlenmiş şema (`gschemas.compiled`) da konur.
 
 Eklenti programı oturuma ve GNOME sürümüne göre başlatır:
 
@@ -83,7 +83,7 @@ Eklenti programı oturuma ve GNOME sürümüne göre başlatır:
 
 Wayland'de program, GNOME Shell'in açtığı özel bir bağlantıyla başlar; böylece pencereleri kesin tanınır. Her yolda pencere en üste alınır ve etkinleştirilir. GNOME 50 X11 desteğini kaldırdığı için `Meta.is_wayland_compositor` işlevi orada yoktur; eklenti bu durumda oturumu Wayland sayar. Çizim GNOME Shell'in içinde yapılmaz: WebAssembly ile denendiğinde 2560 × 1440'lık her karenin GNOME Shell'e aktarılması 7–10 ms sürdü ve masaüstünü yavaşlatacağı için bu yol bırakıldı.
 
-Eklenti GNOME 50'de denenmiştir. Diğer sürümlerdeki yollar GNOME ve mutter kaynaklarındaki API'ye göre yazılmıştır; her sürüm cihazda denendikçe aşağıdaki deneme listesiyle doğrulanır. GNOME'un her yeni ana sürümü denenip `src/gnome/metadata.json` içindeki `shell-version` listesine eklenir.
+Eklenti GNOME 50'de denenmiştir. Diğer sürümlerdeki yollar GNOME ve mutter kaynaklarındaki API'ye göre yazılmıştır; her sürüm cihazda denendikçe aşağıdaki deneme listesiyle doğrulanır. GNOME'un her yeni ana sürümü denenip `src/linux-screensaver/gnome/metadata.json` içindeki `shell-version` listesine eklenir.
 
 ### Android
 
@@ -92,7 +92,7 @@ Eklenti GNOME 50'de denenmiştir. Diğer sürümlerdeki yollar GNOME ve mutter k
 - JDK 17 veya sonrası.
 - `cargo install cargo-ndk`.
 
-SDK'nın yeri `ANDROID_HOME` ortam değişkeniyle ya da `src/android/local.properties` dosyasında `sdk.dir=...` satırıyla bildirilir. Bu dosya bilgisayara özeldir ve Git'e eklenmez. Gradle'ın kurulu olması gerekmez; depodaki `gradlew` ilk çalıştırmada doğru sürümü indirir ve sağlama değeriyle doğrular.
+SDK'nın yeri `ANDROID_HOME` ortam değişkeniyle ya da `src/android-screensaver/local.properties` dosyasında `sdk.dir=...` satırıyla bildirilir. Bu dosya bilgisayara özeldir ve Git'e eklenmez. Gradle'ın kurulu olması gerekmez; depodaki `gradlew` ilk çalıştırmada doğru sürümü indirir ve sağlama değeriyle doğrular.
 
 ```powershell
 ./tools/build.ps1 android
@@ -102,7 +102,7 @@ SDK'nın yeri `ANDROID_HOME` ortam değişkeniyle ya da `src/android/local.prope
 ./tools/build.sh android
 ```
 
-Proje `src/android/` klasöründedir; Android Studio ile doğrudan da açılabilir. APK hem telefon (64 bit ARM) hem de bilgisayardaki öykünücü (64 bit x86) için kitaplık içerir.
+Proje `src/android-screensaver/` klasöründedir; Android Studio ile doğrudan da açılabilir. APK hem telefon (64 bit ARM) hem de bilgisayardaki öykünücü (64 bit x86) için kitaplık içerir.
 
 Görüntü her iki eksende yarı boyutta çizilir ve çizim yüzeyi de ekranın yarı boyutunda istenir; ekrana büyütmeyi ekran donanımı yapar. Hazır görüntü yüzeye ekran kartıyla konur; Galaxy S25 Ultra'da bu yol, işlemciyle kopyalamaya göre işlemciyi üçte bir daha az kullandı.
 
@@ -125,7 +125,7 @@ Bu iki dosya yedeklenmelidir. Kaybolursa telefondaki uygulama güncellenemez; ka
 
 ### iPhone
 
-iOS üçüncü taraf ekran koruyucusuna ve kilit ekranında sürekli çizime izin vermez. iPhone uygulaması bu yüzden açıkken yağmuru ve saati tam ekran gösteren, ekranın kendiliğinden kararmasını engelleyen bir uygulamadır. Arka plana geçince veya telefon kilitlenince çizim durur ve motor bırakılır. Kontrol Merkezi açılınca veya arama gelince yağmur bekler ve ekranın kararması yeniden sisteme bırakılır. Betik `build/ios/` altına iki paket yazar:
+iOS üçüncü taraf ekran koruyucusuna ve kilit ekranında sürekli çizime izin vermez. iPhone uygulaması bu yüzden açıkken yağmuru ve saati tam ekran gösteren, ekranın kendiliğinden kararmasını engelleyen bir uygulamadır. Arka plana geçince veya telefon kilitlenince çizim durur ve motor bırakılır. Kontrol Merkezi açılınca veya arama gelince yağmur bekler ve ekranın kararması yeniden sisteme bırakılır. Betik `build/ios-screensaver/` altına iki paket yazar:
 
 - `Matrix - Kod Yağmuru.app`: Apple işlemcili bir Mac'teki iPhone simülatörü için.
 - `matrixcoderain.ipa`: Telefon için. Apple imzası taşımaz; kullanıcı onu Sideloadly veya AltStore gibi bir araçla kendi Apple hesabıyla imzalayıp kurar (adımlar README'dedir). İçindeki klasör adı (`MatrixKodYagmuru.app`) Türkçe harf taşımaz; Windows'taki kurulum araçları böyle adları bozabilir.
@@ -138,7 +138,7 @@ Xcode (yalnız komut satırı araçları yetmez), iOS simülatörü ve Rust gere
 ./tools/build.sh ios
 xcrun simctl boot "iPhone 17 Pro"
 open -a Simulator
-xcrun simctl install booted "build/ios/Matrix - Kod Yağmuru.app"
+xcrun simctl install booted "build/ios-screensaver/Matrix - Kod Yağmuru.app"
 xcrun simctl launch booted com.atifdag.matrixcoderain
 ```
 
@@ -219,7 +219,7 @@ sudo apt-get install mutter-dev-bin
   export MATRIXCODERAIN_LOG=$N/matrix.log
   unset EGL_PLATFORM
   mkdir -p $N
-  gnome-extensions install --force build/gnome/matrixcoderain@atifdag.github.io.shell-extension.zip
+  gnome-extensions install --force build/linux-screensaver/matrixcoderain@atifdag.github.io.shell-extension.zip
   dbus-run-session -- sh -c '
     gsettings set org.gnome.shell enabled-extensions "[\"matrixcoderain@atifdag.github.io\"]"
     gsettings --schemadir $XDG_DATA_HOME/gnome-shell/extensions/matrixcoderain@atifdag.github.io/schemas \
@@ -333,15 +333,17 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | `src/tests.rs` | Ortak kitaplığın testleri. |
 | `src/ffi.rs`, `src/matrix.h` | C bağlantısı. macOS, iPhone ve Android motoru buradan kullanır. |
 | `src/jni.rs` | Android'in Kotlin kodundan C bağlantısına geçiş. |
-| `src/desktop/` | Windows `.scr`, Linux xscreensaver bağlantısı ve deneme penceresi. GNOME eklentisi de bu programı çalıştırır. |
-| `src/gnome/` | GNOME 46–50 için GNOME Shell eklentisi; boşta kalmayı izler, programı başlatır ve kapatır. `legacy/` aynı eklentinin GNOME 42–44 kopyasıdır. |
-| `src/macos/` | macOS `.saver` paketi. |
-| `src/android/` | Android ekran koruyucu uygulaması. |
-| `src/ios/` | iPhone uygulaması. |
+| `src/desktop/` | Windows ve Linux ekran koruyucularının ortak masaüstü programı ve deneme penceresi. GNOME eklentisi de bu programı çalıştırır. İşletim sistemine özel kodu aşağıdaki iki klasörden yükler. |
+| `src/windows-screensaver/` | Windows'a özel kod: `.scr` önizleme penceresine yerleşme, mesaj kutusu, ekran gücü bildirimleri. |
+| `src/linux-screensaver/` | Linux'a özel kod: xscreensaver penceresine yerleşme ve kapatma sinyali. |
+| `src/linux-screensaver/gnome/` | GNOME 46–50 için GNOME Shell eklentisi; boşta kalmayı izler, programı başlatır ve kapatır. `legacy/` aynı eklentinin GNOME 42–44 kopyasıdır. |
+| `src/macos-screensaver/` | macOS `.saver` paketi. |
+| `src/android-screensaver/` | Android ekran koruyucu uygulaması. |
+| `src/ios-screensaver/` | iPhone uygulaması. |
 | `assets/fonts/` | Programa gömülen yazı tipleri. |
 | `licenses/` | Üçüncü taraf parçaların lisansları: yazı tipleri, Rust kitaplıkları, Kotlin standart kitaplığı. Projenin kendi lisansı kökteki `LICENSE` dosyasındadır. |
 | `tools/` | Derleme betikleri (`build.sh`, `build.ps1`), yazı tipi küçültme (`subset.py`), C bağlantısı denemesi (`ffi_host_test.ps1`) ve Rust lisans listesinin ayarı (`about.toml`, `about.hbs`). |
-| `build/` | Bütün çıktılar. Son çıktılar `windows/`, `macos/`, `linux/`, `gnome/`, `android/`, `ios/` klasörlerindedir ve depoya eklenir; Android ara dosyaları `gradle/` altındadır ve Git'e eklenmez. Cargo'nun ara dosyaları `src/target/` altındadır. |
+| `build/` | Bütün çıktılar. Son çıktılar `windows-screensaver/`, `macos-screensaver/`, `linux-screensaver/` (xscreensaver programı ve GNOME eklentileri), `android-screensaver/`, `ios-screensaver/` klasörlerindedir ve depoya eklenir; Android ara dosyaları `gradle/` altındadır ve Git'e eklenmez. Cargo'nun ara dosyaları `src/target/` altındadır. |
 
 Yağmur, 40 milisaniyelik sabit adımlarla ilerler. Ekran saniyede kaç kez çizilirse çizilsin yağmur aynı hızda akar; aynı başlangıç sayısı ve süre her zaman aynı görüntüyü verir. Durdurulmuş motor hesap yapmaz; yeniden başlarken duraklamada geçen süre eklenmez.
 

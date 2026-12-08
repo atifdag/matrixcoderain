@@ -1,8 +1,8 @@
 ﻿# Matrix - Kod Yağmuru: Windows ve Android çıktılarını üretir.
 #
 # Kullanım:
-#   ./tools/build.ps1            Windows ekran koruyucusu  -> build\windows
-#   ./tools/build.ps1 android    Android uygulaması        -> build\android
+#   ./tools/build.ps1            Windows ekran koruyucusu  -> build\windows-screensaver
+#   ./tools/build.ps1 android    Android uygulaması        -> build\android-screensaver
 #
 # Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src\target ve
 # build\gradle altında kalır.
@@ -24,7 +24,7 @@ function Invoke-Native([string]$FailureMessage, [scriptblock]$Command) {
 # Windows ekran koruyucusu: masaüstü programı .scr uzantısıyla kopyalanır.
 function Build-Windows {
     Invoke-Native 'Rust derlemesi başarısız.' { cargo build --manifest-path 'src\Cargo.toml' --release --locked --bin matrixcoderain }
-    $output = Join-Path $root 'build\windows'
+    $output = Join-Path $root 'build\windows-screensaver'
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     $saver = Join-Path $output 'Matrix - Kod Yağmuru.scr'
     Copy-Item -LiteralPath 'src\target\release\matrixcoderain.exe' -Destination $saver -Force
@@ -41,9 +41,9 @@ function Build-Android {
     Invoke-Native 'Rust Android hedefleri eklenemedi.' {
         rustup target add aarch64-linux-android x86_64-linux-android
     }
-    $project = Join-Path $root 'src\android'
+    $project = Join-Path $root 'src\android-screensaver'
     Invoke-Native 'Android derlemesi başarısız.' { & (Join-Path $project 'gradlew.bat') -p $project deliverApk }
-    Write-Host "Hazır: $(Join-Path $root 'build\android')"
+    Write-Host "Hazır: $(Join-Path $root 'build\android-screensaver')"
 }
 
 Push-Location $root
