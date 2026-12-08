@@ -1,13 +1,14 @@
 ﻿# Matrix - Kod Yağmuru: Windows ve Android çıktılarını üretir.
 #
 # Kullanım:
-#   ./tools/build.ps1            Windows ekran koruyucusu  -> build\windows-screensaver
-#   ./tools/build.ps1 android    Android uygulaması        -> build\android-screensaver
+#   ./tools/build.ps1                  Windows ekran koruyucusu  -> build\windows-screensaver
+#   ./tools/build.ps1 android          Android ekran koruyucusu  -> build\android-screensaver
+#   ./tools/build.ps1 android-theme    Android tema seti         -> build\android-theme
 #
-# Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src\target ve
-# build\gradle altında kalır.
+# Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src\target,
+# build\gradle ve build\gradle-theme altında kalır.
 param(
-    [ValidateSet('windows', 'android')]
+    [ValidateSet('windows', 'android', 'android-theme')]
     [string]$Target = 'windows'
 )
 $ErrorActionPreference = 'Stop'
@@ -34,23 +35,25 @@ function Build-Windows {
 
 # Android uygulaması: Rust kitaplığını ve APK'yı Gradle derler. Gradle'ın
 # kendisi ilk çalıştırmada sarmalayıcı (gradlew) tarafından indirilir.
-function Build-Android {
+# Girdi: src ve build altındaki klasör adı (android-screensaver, android-theme).
+function Build-Android([string]$Name) {
     if (-not (Get-Command cargo-ndk -ErrorAction SilentlyContinue)) {
         throw 'cargo-ndk bulunamadı. Kurulum: cargo install cargo-ndk'
     }
     Invoke-Native 'Rust Android hedefleri eklenemedi.' {
         rustup target add aarch64-linux-android x86_64-linux-android
     }
-    $project = Join-Path $root 'src\android-screensaver'
-    Invoke-Native 'Android derlemesi başarısız.' { & (Join-Path $project 'gradlew.bat') -p $project deliverApk }
-    Write-Host "Hazır: $(Join-Path $root 'build\android-screensaver')"
+    $project = Join-Path $root "src\$Name"
+    Invoke-Native 'Android derlemesi başarısız.' { & (Join-Path $project 'gradlew.bat') -p $project ':deliverApk' }
+    Write-Host "Hazır: $(Join-Path $root "build\$Name")"
 }
 
 Push-Location $root
 try {
     switch ($Target) {
         'windows' { Build-Windows }
-        'android' { Build-Android }
+        'android' { Build-Android 'android-screensaver' }
+        'android-theme' { Build-Android 'android-theme' }
     }
 } finally {
     Pop-Location

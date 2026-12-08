@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matrix - Kod Yağmuru tema seti: kilit ekranı canlı duvar kâğıdı, ekran koruyucu, simge paketi ve kurulum ekranı.
+     İstenen tek izin ana ekran resmini kurmak içindir (normal izin, onay sorulmaz).
+     Ağ, konum, bildirim, kişiler veya başka uygulamaların üstünde gösterme izni istenmez.
+     Galeriye kayıt kendi resimleriyle sınırlıdır; izin gerekmez. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="true" />
+
+    <!-- Simge üretimi, ana ekranda görünen uygulamaları listeler. Yalnız bu liste
+         görünür; uygulamaların verisine erişilmez. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Matrix">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Simge paketi. Başlatıcılar ve Theme Park simge paketlerini bu eylem
+             adlarıyla bulur; resimleri res/xml/appfilter.xml (veya assets/appfilter.xml)
+             üzerinden okur. Etkinlik açılırsa hemen kapanır. -->
+        <activity
+            android:name=".IconPackActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="org.adw.launcher.THEMES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.adw.launcher.icons.ACTION_PICK_ICON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.novalauncher.THEME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.teslacoilsw.launcher.THEME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.gau.go.launcherex.theme" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="com.anddoes.launcher.THEME" />
+                <category android:name="com.fede.launcher.THEME_ICONPACK" />
+            </intent-filter>
+        </activity>
+
+        <!-- Sistemin canlı duvar kâğıdı listesinde görünen hizmet. Yalnız sistem bağlanabilir. -->
+        <service
+            android:name=".MatrixWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper" />
+        </service>
+
+        <!-- Sistemin ekran koruyucu listesinde görünen hizmet. Kodu ekran koruyucu
+             uygulamasıyla ortaktır (src/android-screensaver/src/dream). Yalnız sistem bağlanabilir. -->
+        <service
+            android:name="com.atifdag.matrixcoderain.MatrixDreamService"
+            android:exported="true"
+            android:label="@string/dream_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

@@ -7,12 +7,14 @@
 #                               Linux: xscreensaver programı   -> build/linux-screensaver
 #   ./tools/build.sh gnome      GNOME Shell eklentisi: GNOME 46–50 ve
 #                               GNOME 42–44 paketi (Linux'ta)   -> build/linux-screensaver
-#   ./tools/build.sh android    Android uygulaması             -> build/android-screensaver
+#   ./tools/build.sh android    Android ekran koruyucusu       -> build/android-screensaver
+#   ./tools/build.sh android-theme
+#                               Android tema seti              -> build/android-theme
 #   ./tools/build.sh ios        iPhone uygulaması: simülatör paketi ve
 #                               telefon için imzasız .ipa (macOS'ta) -> build/ios-screensaver
 #
-# Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src/target ve
-# build/gradle altında kalır.
+# Kurulum yapmaz, sistem ayarlarını değiştirmez. Ara dosyalar src/target,
+# build/gradle ve build/gradle-theme altında kalır.
 set -euo pipefail
 # Betik tools/ altındadır; bütün yollar depo kökünden verilir.
 cd "$(dirname "$0")/.."
@@ -130,11 +132,13 @@ pack_gnome() {
 
 # Android uygulaması: Rust kitaplığını ve APK'yı Gradle derler. Gradle'ın
 # kendisi ilk çalıştırmada sarmalayıcı (gradlew) tarafından indirilir.
+# Girdi: src ve build altındaki klasör adı (android-screensaver, android-theme).
 build_android() {
+  local name=$1
   command -v cargo-ndk >/dev/null || fail "cargo-ndk bulunamadı. Kurulum: cargo install cargo-ndk"
   rustup target add aarch64-linux-android x86_64-linux-android
-  sh src/android-screensaver/gradlew -p src/android-screensaver deliverApk
-  printf 'Hazır: %s\n' "$PWD/build/android-screensaver"
+  sh "src/$name/gradlew" -p "src/$name" :deliverApk
+  printf 'Hazır: %s\n' "$PWD/build/$name"
 }
 
 # iPhone uygulaması: Rust kitaplığı simülatör ve telefon için ayrı derlenir,
@@ -180,7 +184,8 @@ build_ios_app() {
 }
 
 case "${1:-}" in
-  android) build_android ;;
+  android) build_android android-screensaver ;;
+  android-theme) build_android android-theme ;;
   ios) build_ios ;;
   gnome) build_gnome ;;
   "")
@@ -190,5 +195,5 @@ case "${1:-}" in
       *) fail "Bu sistemde tools/build.ps1 kullanın." ;;
     esac
     ;;
-  *) fail "Bilinmeyen hedef: $1 (geçerli: android, ios, gnome)" ;;
+  *) fail "Bilinmeyen hedef: $1 (geçerli: android, android-theme, ios, gnome)" ;;
 esac

@@ -1,0 +1,247 @@
+# Marka simgeleri: Simple Icons (CC0) adı ve Android paket adları.
+# Sütunlar sekmeyle ayrılır: simge adı, virgülle ayrılmış paket adları, marka.
+# Simge dosyası brands/<simge adı>.svg; Theme Park paket adıyla eşler.
+1password	com.onepassword.android,com.agilebits.onepassword	1Password
+accuweather	com.accuweather.android	AccuWeather
+adidas	com.adidas.app	Adidas
+airbnb	com.airbnb.android	Airbnb
+aldinord	de.apptiv.business.android.aldi_de	Aldi Nord
+alibabadotcom	com.alibaba.intl.android.apps.poseidon	Alibaba.com
+aliexpress	com.alibaba.aliexpresshd	AliExpress
+alipay	com.eg.android.AlipayGphone	Alipay
+anydesk	com.anydesk.anydeskandroid	AnyDesk
+applemusic	com.apple.android.music	Apple Music
+appletv	com.apple.atve.androidtv.appletv	Apple TV
+asana	com.asana.app	Asana
+audible	com.audible.application	Audible
+badoo	com.badoo.mobile	Badoo
+bandcamp	com.bandcamp.android	Bandcamp
+battledotnet	com.blizzard.messenger	Battle.net
+behance	com.behance.behance	Behance
+bim	com.bim.bimm	BIM
+binance	com.binance.dev	Binance
+bitbucket	com.atlassian.android.bitbucket	Bitbucket
+bitcoin	de.schildbach.wallet	Bitcoin
+bitwarden	com.x8bit.bitwarden	Bitwarden
+bluesky	xyz.blueskyweb.app	Bluesky
+bookingdotcom	com.booking	Booking.com
+box	com.box.android	Box
+brave	com.brave.browser	Brave
+burgerking	com.emn8.mobilem8.nativeapp.bk,tr.com.tabgida.burgerking	Burger King
+carrefour	com.carrefour.fid.android	Carrefour
+cashapp	com.squareup.cash	Cash App
+castbox	fm.castbox.audiobook.radio.podcast	Castbox
+chessdotcom	com.chess	Chess.com
+claude	com.anthropic.claude	Claude
+cloudflare	com.cloudflare.onedotonedotonedotone	Cloudflare
+cnn	com.cnn.mobile.android.phone	CNN
+coinbase	com.coinbase.android	Coinbase
+confluence	com.atlassian.android.confluence.core	Confluence
+coursera	org.coursera.android	Coursera
+deepseek	com.deepseek.chat	DeepSeek
+deezer	deezer.android.app	Deezer
+deliveroo	com.deliveroo.orderapp	Deliveroo
+discord	com.discord	Discord
+doordash	com.dd.doordash	DoorDash
+dribbble	com.dribbble.android	Dribbble
+dropbox	com.dropbox.android	Dropbox
+duckduckgo	com.duckduckgo.mobile.android	DuckDuckGo
+duolingo	com.duolingo	Duolingo
+ebay	com.ebay.mobile	eBay
+epicgames	com.epicgames.portal	Epic Games
+etsy	com.etsy.android	Etsy
+evernote	com.evernote	Evernote
+expedia	com.expedia.bookings	Expedia
+expressvpn	com.expressvpn.vpn	ExpressVPN
+facebook	com.facebook.katana,com.facebook.lite	Facebook
+feedly	com.devhd.feedly	Feedly
+figma	com.figma.mirror	Figma
+firefoxbrowser	org.mozilla.firefox,org.mozilla.firefox_beta,org.mozilla.fenix	Firefox Browser
+fitbit	com.fitbit.FitbitMobile	Fitbit
+flickr	com.yahoo.mobile.client.android.flickr	Flickr
+flightaware	com.flightaware.android.liveFlightTracker	Flightaware
+flipboard	flipboard.app	Flipboard
+fortnite	com.epicgames.fortnite	Fortnite
+garmin	com.garmin.android.apps.connectmobile	Garmin
+genius	com.genius.android	Genius
+github	com.github.android	GitHub
+gitlab	com.gitlab.gitlab	GitLab
+glassdoor	com.glassdoor.app	Glassdoor
+glovo	com.glovo	Glovo
+gmail	com.google.android.gm	Gmail
+goodreads	com.goodreads	Goodreads
+google	com.google.android.googlequicksearchbox	Google
+googleads	com.google.android.apps.adwords	Google Ads
+googleadsense	com.google.android.apps.ads.publisher	Google AdSense
+googleanalytics	com.google.android.apps.giant	Google Analytics
+googleassistant	com.google.android.apps.googleassistant	Google Assistant
+googleauthenticator	com.google.android.apps.authenticator2	Google Authenticator
+googlecalendar	com.google.android.calendar	Google Calendar
+googlechat	com.google.android.apps.dynamite	Google Chat
+googlechrome	com.android.chrome,com.chrome.beta,com.chrome.dev,com.chrome.canary	Google Chrome
+googleclassroom	com.google.android.apps.classroom	Google Classroom
+googlecloud	com.google.android.apps.cloudconsole	Google Cloud
+googledocs	com.google.android.apps.docs.editors.docs	Google Docs
+googledrive	com.google.android.apps.docs	Google Drive
+googleearth	com.google.earth	Google Earth
+googlegemini	com.google.android.apps.bard	Google Gemini
+googlehome	com.google.android.apps.chromecast.app	Google Home
+googlekeep	com.google.android.keep	Google Keep
+googlelens	com.google.ar.lens	Google Lens
+googlemaps	com.google.android.apps.maps	Google Maps
+googlemeet	com.google.android.apps.meetings,com.google.android.apps.tachyon	Google Meet
+googlemessages	com.google.android.apps.messaging	Google Messages
+googlenews	com.google.android.apps.magazines	Google News
+googlepay	com.google.android.apps.walletnfcrel,com.google.android.apps.nbu.paisa.user	Google Pay
+googlephotos	com.google.android.apps.photos	Google Photos
+googleplay	com.android.vending	Google Play
+googlesheets	com.google.android.apps.docs.editors.sheets	Google Sheets
+googleslides	com.google.android.apps.docs.editors.slides	Google Slides
+googletasks	com.google.android.apps.tasks	Google Tasks
+googletranslate	com.google.android.apps.translate	Google Translate
+hackerrank	com.hackerrank.mobile	HackerRank
+headspace	com.getsomeheadspace.android	Headspace
+here	com.here.app.maps	HERE
+homeassistant	io.homeassistant.companion.android	Home Assistant
+huawei	com.huawei.appmarket	Huawei
+huggingface	com.huggingface.chat	Hugging Face
+ifood	br.com.brainweb.ifood	iFood
+iheartradio	com.clearchannel.iheartradio.controller	iHeartRadio
+ikea	com.ingka.ikea.app	IKEA
+indeed	com.indeed.android.jobsearch	Indeed
+inoreader	com.innologica.inoreader	Inoreader
+instacart	com.instacart.client	Instacart
+instagram	com.instagram.android,com.instagram.lite	Instagram
+jira	com.atlassian.android.jira.core	Jira
+justeat	com.justeat.app.uk	Just Eat
+kakaotalk	com.kakao.talk	KakaoTalk
+kfc	com.yum.kfc	KFC
+khanacademy	org.khanacademy.android	Khan Academy
+klarna	com.myklarnamobile	Klarna
+kodi	org.xbmc.kodi	Kodi
+lastdotfm	fm.last.android	Last.fm
+lastpass	com.lastpass.lpandroid	LastPass
+lichess	org.lichess.mobileapp	Lichess
+lidl	com.lidl.eci.lidlplus	Lidl
+line	jp.naver.line.android	LINE
+lyft	me.lyft.android	Lyft
+mastercard	com.mastercard.priceless	MasterCard
+mastodon	org.joinmastodon.android	Mastodon
+max	com.wbd.stream	Max
+mcdonalds	com.mcdonalds.app,com.mcdonalds.mobileapp	McDonald's
+medium	com.medium.reader	Medium
+mega	mega.privacy.android.app	MEGA
+mercadopago	com.mercadopago.wallet	Mercado Pago
+messenger	com.facebook.orca,com.facebook.mlite	Messenger
+mistralai	ai.mistral.chat	Mistral AI
+monzo	co.uk.getmondo	Monzo
+mullvad	net.mullvad.mullvadvpn	Mullvad
+n26	de.number26.android	N26
+naver	com.nhn.android.search	Naver
+netflix	com.netflix.mediaclient	Netflix
+nike	com.nike.omega	Nike
+nordvpn	com.nordvpn.android	NordVPN
+notion	notion.id	Notion
+nubank	com.nu.production	Nubank
+obsidian	md.obsidian	Obsidian
+openvpn	net.openvpn.openvpn	OpenVPN
+opera	com.opera.browser,com.opera.mini.native	Opera
+operagx	com.opera.gx	Opera GX
+oppo	com.heytap.market	OPPO
+osmand	net.osmand,net.osmand.plus	OsmAnd
+pandora	com.pandora.android	Pandora
+paypal	com.paypal.android.p2pmobile	PayPal
+pegasusairlines	com.pozitron.pegasus	Pegasus Airlines
+peloton	com.onepeloton.callisto	Peloton
+perplexity	ai.perplexity.app.android	Perplexity
+philipshue	com.philips.lighting.hue2	Philips Hue
+picpay	com.picpay	PicPay
+picsart	com.picsart.studio	Picsart
+pinterest	com.pinterest	Pinterest
+playstation	com.scee.psxandroid	PlayStation
+plex	com.plexapp.android	Plex
+pocketcasts	au.com.shiftyjelly.pocketcasts	Pocket Casts
+poe	com.poe.android	Poe
+protondrive	me.proton.android.drive	Proton Drive
+protonmail	ch.protonmail.android	Proton Mail
+protonvpn	ch.protonvpn.android	Proton VPN
+pubg	com.tencent.ig	PUBG
+qq	com.tencent.mobileqq	QQ
+quora	com.quora.android	Quora
+reddit	com.reddit.frontpage	Reddit
+replit	com.replit.app	Replit
+revolut	com.revolut.revolut	Revolut
+ring	com.ringapp	Ring
+robinhood	com.robinhood.android	Robinhood
+roblox	com.roblox.client	Roblox
+sahibinden	com.sahibinden	Sahibinden
+samsung	com.sec.android.app.samsungapps	Samsung
+samsungpay	com.samsung.android.spay	Samsung Pay
+shazam	com.shazam.android	Shazam
+shopee	com.shopee.ph,com.shopee.id	Shopee
+shopify	com.shopify.mobile	Shopify
+signal	org.thoughtcrime.securesms	Signal
+smartthings	com.samsung.android.oneconnect	SmartThings
+snapchat	com.snapchat.android	Snapchat
+sony	com.sony.songpal.mdr	Sony
+soundcloud	com.soundcloud.android	SoundCloud
+spotify	com.spotify.music	Spotify
+squarespace	com.squarespace.android	Squarespace
+stackoverflow	com.stackexchange.marvin	Stack Overflow
+starbucks	com.starbucks.mobilecard	Starbucks
+steam	com.valvesoftware.android.steam.community	Steam
+strava	com.strava	Strava
+stripe	com.stripe.android.dashboard	Stripe
+surfshark	com.surfshark.vpnclient.android	Surfshark
+target	com.target.ui	Target
+teamviewer	com.teamviewer.teamviewer.market.mobile	TeamViewer
+telegram	org.telegram.messenger,org.telegram.messenger.web,org.thunderdog.challegram	Telegram
+theguardian	com.guardian	The Guardian
+theweatherchannel	com.weather.Weather	The Weather Channel
+threads	com.instagram.barcelona	Threads
+tidal	com.aspiro.tidal	TIDAL
+tiktok	com.zhiliaoapp.musically,com.ss.android.ugc.trill	TikTok
+tinder	com.tinder	Tinder
+todoist	com.todoist	Todoist
+torbrowser	org.torproject.torbrowser	Tor Browser
+tplink	com.tplink.tether	TP-Link
+tradingview	com.tradingview.tradingviewapp	TradingView
+trello	com.trello	Trello
+tripadvisor	com.tripadvisor.tripadvisor	Tripadvisor
+trivago	com.trivago	trivago
+tumblr	com.tumblr	Tumblr
+turkishairlines	com.turkishairlines.mobile	Turkish Airlines
+twitch	tv.twitch.android.app	Twitch
+uber	com.ubercab	Uber
+ubereats	com.ubercab.eats	Uber Eats
+ubiquiti	com.ubnt.easyunifi	Ubiquiti
+udemy	com.udemy.android	Udemy
+uniqlo	com.uniqlo.wakeup.android,com.uniqlo.eu.catalogue	Uniqlo
+unsplash	com.unsplash.android	Unsplash
+venmo	com.venmo	Venmo
+viber	com.viber.voip	Viber
+vinted	fr.vinted	Vinted
+visa	com.visa.android.vmcp	Visa
+vk	com.vkontakte.android	VK
+vlcmediaplayer	org.videolan.vlc	VLC media player
+vodafone	com.vodafone.selfservis,com.mventus.selfcare.activity	Vodafone
+vsco	com.vsco.cam	VSCO
+wattpad	wp.wattpad	Wattpad
+waze	com.waze	Waze
+wechat	com.tencent.mm	WeChat
+whatsapp	com.whatsapp,com.whatsapp.w4b	WhatsApp
+wikipedia	org.wikipedia	Wikipedia
+wireguard	com.wireguard.android	WireGuard
+wise	com.transferwise.android	Wise
+wish	com.contextlogic.wish	Wish
+wix	com.wix.android	Wix
+wordpress	org.wordpress.android	WordPress
+x	com.twitter.android	X
+yandexcloud	ru.yandex.disk	Yandex Cloud
+youtube	com.google.android.youtube	YouTube
+youtubekids	com.google.android.apps.youtube.kids	YouTube Kids
+youtubemusic	com.google.android.apps.youtube.music	YouTube Music
+youtubestudio	com.google.android.apps.youtube.creator	YouTube Studio
+zalando	de.zalando.mobile	Zalando
+zara	com.inditex.zara	Zara
+zoom	us.zoom.videomeetings	Zoom

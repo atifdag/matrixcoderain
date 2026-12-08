@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema setinin kurulum ekranı: beş adım ve altta sonuç metni. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/Matrix.Title"
+            android:text="@string/app_name" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/intro" />
+
+        <TextView
+            style="@style/Matrix.Step"
+            android:text="@string/home_title" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/home_body" />
+
+        <Button
+            android:id="@+id/apply_home"
+            style="@style/Matrix.Button"
+            android:text="@string/home_button" />
+
+        <TextView
+            style="@style/Matrix.Step"
+            android:text="@string/lock_title" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/lock_body" />
+
+        <Button
+            android:id="@+id/apply_lock"
+            style="@style/Matrix.Button"
+            android:text="@string/lock_button" />
+
+        <TextView
+            style="@style/Matrix.Step"
+            android:text="@string/dream_title" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/dream_body" />
+
+        <Button
+            android:id="@+id/open_dream"
+            style="@style/Matrix.Button"
+            android:text="@string/dream_button" />
+
+        <TextView
+            style="@style/Matrix.Step"
+            android:text="@string/icons_title" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/icons_body" />
+
+        <Button
+            android:id="@+id/generate_icons"
+            style="@style/Matrix.Button"
+            android:text="@string/icons_button" />
+
+        <TextView
+            style="@style/Matrix.Step"
+            android:text="@string/keyboard_title" />
+
+        <TextView
+            style="@style/Matrix.Body"
+            android:text="@string/keyboard_body" />
+
+        <Button
+            android:id="@+id/save_keyboard"
+            style="@style/Matrix.Button"
+            android:text="@string/keyboard_button" />
+
+        <TextView
+            android:id="@+id/status"
+            style="@style/Matrix.Body"
+            android:layout_marginTop="24dp"
+            android:textColor="@color/matrix_head" />
+    </LinearLayout>
+</ScrollView>

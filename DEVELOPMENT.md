@@ -4,7 +4,7 @@ Bu belge derleme, test, kodun düzeni ve cihazda deneme içindir. Kurulum ve kul
 
 ## Derleme
 
-Derleme betikleri `tools/` klasöründedir; hangi klasörden çalıştırılırsa çalıştırılsın depo kökünü kendisi bulur. Son çıktılar `build/<platform>/` altına yazılır ve depoya eklenir; bunlar sürüm (release) derlemeleridir ve README kullanıcıyı bu hazır paketlere yönlendirir. Çıktı klasörlerine lisans dosyası konmaz; lisanslar yalnız kökteki `LICENSE` ve `licenses/` altındadır. Bir platformun çıktısı, kod değiştiğinde o platformda yeniden üretilip depoya eklenir. Ara dosyalar `src/target/` (Cargo) ve `build/gradle/` (Android) altında kalır ve Git'e eklenmez.
+Derleme betikleri `tools/` klasöründedir; hangi klasörden çalıştırılırsa çalıştırılsın depo kökünü kendisi bulur. Son çıktılar `build/<platform>/` altına yazılır ve depoya eklenir; bunlar sürüm (release) derlemeleridir ve README kullanıcıyı bu hazır paketlere yönlendirir. Çıktı klasörlerine lisans dosyası konmaz; lisanslar yalnız kökteki `LICENSE` ve `licenses/` altındadır. Bir platformun çıktısı, kod değiştiğinde o platformda yeniden üretilip depoya eklenir. Ara dosyalar `src/target/` (Cargo), `build/gradle/` (Android ekran koruyucusu) ve `build/gradle-theme/` (Android tema seti) altında kalır ve Git'e eklenmez.
 
 ### Windows
 
@@ -102,7 +102,7 @@ SDK'nın yeri `ANDROID_HOME` ortam değişkeniyle ya da `src/android-screensaver
 ./tools/build.sh android
 ```
 
-Proje `src/android-screensaver/` klasöründedir; Android Studio ile doğrudan da açılabilir. APK hem telefon (64 bit ARM) hem de bilgisayardaki öykünücü (64 bit x86) için kitaplık içerir.
+Proje `src/android-screensaver/` klasöründedir; Android Studio ile doğrudan da açılabilir. Ekran koruyucu hizmeti, çizici ve Rust köprüsü `src/dream/kotlin/` altındadır; tema seti de bu klasörü derler, böylece ekran koruyucu iki APK'da da aynı koddan gelir. `MatrixNative` sınıfının paketi Rust'taki JNI adlarına bağlı olduğu için tema uygulamasının paketine taşınmaz. APK hem telefon (64 bit ARM) hem de bilgisayardaki öykünücü (64 bit x86) için kitaplık içerir.
 
 Görüntü her iki eksende yarı boyutta çizilir ve çizim yüzeyi de ekranın yarı boyutunda istenir; ekrana büyütmeyi ekran donanımı yapar. Hazır görüntü yüzeye ekran kartıyla konur; Galaxy S25 Ultra'da bu yol, işlemciyle kopyalamaya göre işlemciyi üçte bir daha az kullandı.
 
@@ -122,6 +122,41 @@ keytool -genkeypair -keystore matrixcoderain-release.jks -storetype PKCS12 -alia
 ```
 
 Bu iki dosya yedeklenmelidir. Kaybolursa telefondaki uygulama güncellenemez; kaldırılıp yeniden kurulması gerekir. Dosya yoksa APK uyarıyla birlikte hata ayıklama anahtarıyla imzalanır. Farklı anahtarla imzalanmış bir APK, kurulu sürümün üzerine kurulamaz.
+
+### Android tema seti
+
+Gerekenler, SDK'nın yeri ve imza ekran koruyucuyla aynıdır; SDK yeri gerekirse `src/android-theme/local.properties` dosyasına yazılır. Tema seti ayrı bir Gradle projesidir ve en az Android 14 (API 34) ister: kilit ekranına ayrı canlı duvar kâğıdı ve Good Lock Theme Park bu sürümle gelir.
+
+```powershell
+./tools/build.ps1 android-theme
+```
+
+```bash
+./tools/build.sh android-theme
+```
+
+Çıktı `build/android-theme/matrixcoderain-theme.apk` dosyasıdır. Proje `src/android-theme/` klasöründedir; Rust motorunu ve ekran koruyucu kodunu (`src/android-screensaver/src/dream/`) ekran koruyucuyla paylaşır, Gradle ara dosyaları `build/gradle-theme/` altındadır. Ekran koruyucu kodu değişince iki APK da yeniden üretilir.
+
+**Ekran koruyucu:** Tema uygulaması ekran koruyucu hizmetini `com.atifdag.matrixcoderain.MatrixDreamService` tam adıyla bildirir; listede **Matrix - Ekran Koruyucu** adıyla görünür. Ayrı ekran koruyucu uygulaması **Matrix - Kod Yağmuru** adıyla kalır; ikisi aynı telefona birlikte kurulabilir.
+
+**Kilit ekranı:** Canlı duvar kâğıdı yağmuru yalnız görünürken, ekran açıkken ve telefon kilitliyken akıtır. Saat ve imza kapalıdır (`matrix_set_overlays`); saati sistem gösterir ve her zaman açık ekranda donmuş kare yanlış saat göstermez. Kilidin açıldığını `USER_PRESENT` yayını bildirir. Samsung'da bu yayını SystemUI gönderdiği için alıcı dışa açık kaydedilir; üç yayın da korumalıdır, yalnız sistem gönderebilir. Yayın gecikirse diye akış sürerken kilit durumu saniyede bir ayrıca denetlenir.
+
+**Simge paketi:** Tema uygulaması aynı zamanda ADW biçiminde bir simge paketidir; Theme Park onu **Matrix Tema** adıyla listeler. Kaynakları `generateIconPack` görevi `src/android-theme/icon-pack/` klasöründen üretir:
+
+- `phone/`: Bir telefonda **Simgeleri üret** düğmesiyle üretilmiş simgeler (256×256 PNG) ve bileşenleri resimlere eşleyen `appfilter.xml`. Simgenin şekli uygulamanın tek renk katmanından, katman yoksa simgenin baskın renginden ayrışan kısımlarından alınır. Simge, uygulamanın paket dosyasından okunan kaynaklarla açılır: sistemin simge isteği uygulanmış simge temasını döndürür ve önceki Matrix simgelerinden yeni simge üretilirdi. Tarayıcı kısayolları (WebAPK) her kurulumda başka adla geldiği için pakete alınmaz.
+- `brands.tsv` ve `brands/`: [Simple Icons](https://github.com/simple-icons/simple-icons) marka simgeleri (CC0, `licenses/SimpleIcons-LICENSE.txt`). Satırlar sekmeyle ayrılır: simge adı, virgülle ayrılmış Android paket adları, marka. Görev her SVG'yi Svg2Vector ve VdPreview ile (Android Gradle eklentisinin kitaplığı) çizer, telefondaki üreticiyle aynı gölge, parıltı ve yeşille boyar. Lisans verisi CC0 olmayan simgeler listeye alınmaz.
+
+Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler (Galaxy S25 Ultra'da denendi: telefon simgesi çıkarılan Ses Kaydedici, paket adıyla eşlenen marka simgesini aldı). Marka simgeleri bu yüzden `ComponentInfo{paket/paket}` biçiminde yalnız paket adıyla yazılır. Klasör resmi appfilter ile eşlenemez; Theme Park setindeki **Folder** ögesine elle seçilir. Bir paketin telefonda üretilmiş simgesi varsa marka simgesi o paket için kullanılmaz. Görev ayrıca klasör zemini olarak seçilen `matrix_folder` resmini çizer ve resimleri kaynak ayıklamasından koruyan `raw/matrix_icon_pack_keep.xml` dosyasını yazar.
+
+Telefondaki simgeleri pakete almak için (USB hata ayıklama açık, tema uygulamasında **Simgeleri üret** yapılmış):
+
+```bash
+sh src/android-theme/gradlew -p src/android-theme pullIcons
+```
+
+Görev `icon-pack/phone/` içindeki eski simgeleri siler ve telefondakileri koyar; ardından tema uygulaması yeniden derlenir. Birden çok cihaz bağlıysa `ANDROID_SERIAL` ortam değişkeniyle biri seçilir.
+
+Theme Park simge paketini sürüm numarasına göre önbelleğe alır. Bu yüzden tema uygulamasının `versionCode` değeri her derlemede değişir (2026 başından bu yana geçen dakika).
 
 ### iPhone
 
@@ -319,6 +354,10 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | Android | Şarjda, boşta; ekrana dokunun | Ekran koruyucu açılır; dokununca kapanır |
 | Android | Ekran koruyucu açıkken ekranı güç tuşuyla kapatın | Çizim durur; PIN ve parmak izi ekranı değişmez |
 | Android | 30 dakika çalıştırın | Isınma ve pil kullanımı kabul edilebilir; ölçüm kaydında kare aralığının ortancası 66 ms'ye yakın (saniyede 15 kare), yüzde 95 değeri 100 ms'nin (saniyede 10 kare) altında |
+| Android tema | Yalnız kilit ekranına kurun; ekranı açın, kilidi açın, ekranı kapatın | Kilit ekranında yağmur akar, saat yalnız sistemin saatidir; kilit açılınca `MatrixKilitEkrani` kaydında "Akış durdu" gelir; ekran kapalıyken çizim yapılmaz |
+| Android tema | Her zaman açık ekrana bakın | Son kare durgun; yağmurun üstünde saat yok |
+| Android tema | Ekran koruyucu ayarlarında **Matrix - Ekran Koruyucu**'yu seçip önizleyin | Saat ve imzayla tam ekran yağmur; ayrı ekran koruyucu uygulamasıyla aynı görüntü |
+| Android tema | Theme Park'ta Matrix Tema simge paketiyle set oluşturup uygulayın | Telefondaki ve markalı uygulamaların simgesi kendi şekliyle yeşil; tek renk katmanı olmayan simgelerde de şekil seçilebilir; telefonda simgesi olmayan pakete marka simgesi gelir |
 | iPhone simülatörü | Uygulamayı açın | Tam ekran, durum çubuğu yok; görüntü ekranın piksel boyutunda ve keskin |
 | iPhone simülatörü | Ana ekrana dönün veya telefonu kilitleyin, sonra uygulamaya dönün | Kayıtta "Çizim durdu", dönüşte yeni "Çizim başladı" gelir; arada işlemci kullanılmaz |
 | iPhone simülatörü | Telefonu yan çevirin | Yağmur yeni boyutta yeniden başlar; saat ve imza yerinde |
@@ -338,12 +377,14 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | `src/linux-screensaver/` | Linux'a özel kod: xscreensaver penceresine yerleşme ve kapatma sinyali. |
 | `src/linux-screensaver/gnome/` | GNOME 46–50 için GNOME Shell eklentisi; boşta kalmayı izler, programı başlatır ve kapatır. `legacy/` aynı eklentinin GNOME 42–44 kopyasıdır. |
 | `src/macos-screensaver/` | macOS `.saver` paketi. |
-| `src/android-screensaver/` | Android ekran koruyucu uygulaması. |
+| `src/android-screensaver/` | Android ekran koruyucu uygulaması. `src/dream/` ekran koruyucu hizmeti, çizici ve Rust köprüsüdür; tema seti de derler. |
+| `src/android-theme/` | Samsung tema seti: kilit ekranı canlı duvar kâğıdı, ekran koruyucu, simge paketi ve kurulum ekranı (ana ekran ve klavye resmi, simge üretimi). `launcher-res/` uygulama simgesidir. |
+| `src/android-theme/icon-pack/` | Simge paketinin kaynağı: telefonda üretilen simgeler (`phone/`) ve Simple Icons marka simgeleri (`brands/`, `brands.tsv`). |
 | `src/ios-screensaver/` | iPhone uygulaması. |
 | `assets/fonts/` | Programa gömülen yazı tipleri. |
 | `licenses/` | Üçüncü taraf parçaların lisansları: yazı tipleri, Rust kitaplıkları, Kotlin standart kitaplığı. Projenin kendi lisansı kökteki `LICENSE` dosyasındadır. |
 | `tools/` | Derleme betikleri (`build.sh`, `build.ps1`), yazı tipi küçültme (`subset.py`), C bağlantısı denemesi (`ffi_host_test.ps1`) ve Rust lisans listesinin ayarı (`about.toml`, `about.hbs`). |
-| `build/` | Bütün çıktılar. Son çıktılar `windows-screensaver/`, `macos-screensaver/`, `linux-screensaver/` (xscreensaver programı ve GNOME eklentileri), `android-screensaver/`, `ios-screensaver/` klasörlerindedir ve depoya eklenir; Android ara dosyaları `gradle/` altındadır ve Git'e eklenmez. Cargo'nun ara dosyaları `src/target/` altındadır. |
+| `build/` | Bütün çıktılar. Son çıktılar `windows-screensaver/`, `macos-screensaver/`, `linux-screensaver/` (xscreensaver programı ve GNOME eklentileri), `android-screensaver/`, `android-theme/`, `ios-screensaver/` klasörlerindedir ve depoya eklenir; Android ara dosyaları `gradle/` ve `gradle-theme/` altındadır ve Git'e eklenmez. Cargo'nun ara dosyaları `src/target/` altındadır. |
 
 Yağmur, 40 milisaniyelik sabit adımlarla ilerler. Ekran saniyede kaç kez çizilirse çizilsin yağmur aynı hızda akar; aynı başlangıç sayısı ve süre her zaman aynı görüntüyü verir. Durdurulmuş motor hesap yapmaz; yeniden başlarken duraklamada geçen süre eklenmez.
 

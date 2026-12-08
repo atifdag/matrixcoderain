@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kullanıcıya görünen metinler. -->
+<resources>
+    <string name="app_name">Matrix Tema</string>
+    <string name="wallpaper_name">Matrix - Kilit Ekranı</string>
+    <string name="dream_name">Matrix - Ekran Koruyucu</string>
+    <string name="wallpaper_description">Kilit ekranında kod yağmuru akar; kilit açılınca yağmur durur ve kısılır.</string>
+
+    <string name="intro">Samsung için Matrix tema seti. Adımları sırayla uygulayın; ayrıntılar README dosyasındadır.</string>
+
+    <string name="home_title">1. Ana ekran</string>
+    <string name="home_body">Kısık kod yağmuru resmi ana ekrana kurulur ve galeride Matrix albümüne kaydedilir. Theme Park\'ta temayı bu resimden oluşturabilirsiniz.</string>
+    <string name="home_button">Ana ekrana kur</string>
+    <string name="home_working">Ana ekran resmi çiziliyor…</string>
+    <string name="home_done">Ana ekran resmi kuruldu ve galeriye kaydedildi.</string>
+    <string name="home_done_not_saved">Ana ekran resmi kuruldu; galeriye kaydedilemedi.</string>
+
+    <string name="lock_title">2. Kilit ekranı</string>
+    <string name="lock_body">Kilit ekranında yağmur akar. Açılan ekranda yalnız kilit ekranını seçin; ana ekran 1. adımdaki resimde kalır.</string>
+    <string name="lock_button">Kilit ekranına kur</string>
+    <string name="lock_hint">Açılan ekranda \"Kilit ekranı\" seçeneğini seçin.</string>
+    <string name="lock_hint_list">Listeden \"Matrix - Kilit Ekranı\"nı seçin, ardından \"Kilit ekranı\" seçeneğini seçin.</string>
+    <string name="lock_unavailable">Bu telefonda canlı duvar kâğıdı ekranı açılamadı.</string>
+
+    <string name="dream_title">3. Ekran koruyucu</string>
+    <string name="dream_body">Telefon şarjdayken ve boşta kaldığında tam ekran kod yağmuru, saat ve imzayla akar. Açılan ayarlarda \"Matrix - Ekran Koruyucu\"yu seçin. Ekran koruyucu ayrı uygulama olarak da kurulabilir; ikisi birlikte gerekmez.</string>
+    <string name="dream_button">Ekran koruyucu ayarlarını aç</string>
+    <string name="dream_hint">Listeden \"Matrix - Ekran Koruyucu\"yu seçin.</string>
+    <string name="dream_unavailable">Bu telefonda ekran koruyucu ayarları açılamadı.</string>
+
+    <string name="icons_title">4. Simgeler</string>
+    <string name="icons_body">Simgeler bu uygulamanın içinde hazır gelir: yaygın uygulamalar Matrix görünümüyle çizilmiştir. Good Lock › Theme Park › Icon bölümünde yeni bir simge seti oluşturun ve simge paketi olarak Matrix Tema\'yı seçin. Klasör simgesi için paketteki yeşil klasör resmi seçilebilir.\n\nPakette olmayan uygulamaların simgeleri bu düğmeyle üretilir; bilgisayarda pakete eklenir ve uygulama yeniden derlenir.</string>
+    <string name="icons_button">Simgeleri üret</string>
+    <string name="icons_working">Simgeler üretiliyor: %1$d / %2$d</string>
+    <string name="icons_done">%1$d simge üretildi. Bilgisayarda pullIcons görevi simgeleri pakete alır; ardından uygulama yeniden derlenip kurulur.</string>
+
+    <string name="keyboard_title">5. Klavye</string>
+    <string name="keyboard_body">Kısık kod yağmuru resmi galeride Matrix albümüne kaydedilir. Theme Park\'ın klavye bölümünde arka plan olarak seçebilirsiniz.</string>
+    <string name="keyboard_button">Klavye resmini kaydet</string>
+    <string name="keyboard_working">Klavye resmi çiziliyor…</string>
+    <string name="keyboard_done">Klavye resmi galeriye kaydedildi.</string>
+
+    <string name="engine_failed">Çizim motoru başlatılamadı.</string>
+    <string name="save_failed">Resim galeriye kaydedilemedi.</string>
+    <string name="work_failed">İş tamamlanamadı (%1$s).</string>
+</resources>

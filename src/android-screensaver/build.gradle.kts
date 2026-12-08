@@ -167,13 +167,16 @@ val buildRustLibrary = tasks.register<CargoNdkTask>("buildRustLibrary") {
     outputs.upToDateWhen { false }
 }
 
-// Rust kitaplığı, APK'ya eklenecek yerel kitaplıklar arasına katılır.
+// Rust kitaplığı, APK'ya eklenecek yerel kitaplıklar arasına katılır. Ekran
+// koruyucu hizmeti ve motor köprüsü src/dream klasöründedir; tema uygulaması
+// (src/android-theme) aynı klasörü derler, ekran koruyucu iki APK'da da bulunur.
 androidComponents {
     onVariants { variant ->
         variant.sources.jniLibs?.addGeneratedSourceDirectory(
             buildRustLibrary,
             CargoNdkTask::outputDirectory,
         )
+        variant.sources.kotlin?.addStaticSourceDirectory("src/dream/kotlin")
     }
 }
 

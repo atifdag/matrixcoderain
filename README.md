@@ -1,14 +1,14 @@
 # Matrix - Kod Yağmuru
 
-Matrix tarzı akan karakterleri, ortada yedi parçalı bir dijital saati ve alt ortada küçük bir imzayı gösteren ekran koruyucu. Windows, macOS, Linux ve Android'de aynı görüntüyü kendi ekran koruyucu altyapısı üzerinden çizer; iPhone'da açıkken bu görüntüyü gösteren bir uygulamadır.
+Matrix tarzı akan karakterleri, ortada yedi parçalı bir dijital saati ve alt ortada küçük bir imzayı gösteren ekran koruyucu ve tema setleri. Ekran koruyucu Windows, macOS, Linux ve Android'de aynı görüntüyü kendi ekran koruyucu altyapısı üzerinden çizer; iPhone'da açıkken bu görüntüyü gösteren bir uygulamadır. Samsung Galaxy telefonlar için ayrıca kilit ekranında akan yağmuru, ana ekran resmini, ekran koruyucuyu ve uygulamaya özel simgeleri içeren bir tema seti vardır.
 
 ## Ne yapar, ne yapmaz
 
-- Bilgisayar veya telefon normal kullanılırken animasyon görünmez. Yalnız işletim sistemi ekran koruyucuyu başlattığında çalışır. iPhone'da ekran koruyucu olmadığı için uygulama açıldığında çalışır.
+- Bilgisayar veya telefon normal kullanılırken animasyon görünmez. Yalnız işletim sistemi ekran koruyucuyu başlattığında çalışır. iPhone'da ekran koruyucu olmadığı için uygulama açıldığında çalışır. Samsung tema setinde yağmur yalnız kilit ekranında, telefon kilitliyken ve ekran açıkken akar.
 - Ekran kapandığında, cihaz uyuduğunda veya ekran koruyucu durdurulduğunda çizim de durur. Uygulama ekranı uyanık tutmaz ve güç ayarlarına dokunmaz. iPhone uygulaması yalnız açıkken ekranın kararmasını engeller.
 - Parola, PIN, parmak izi ve yüz tanıma işletim sisteminin işidir. Uygulama kendi kilit ekranını yapmaz, sistemin kilit ekranını değiştirmez.
 - OLED ekranlarda iz bırakmaması için saat her dakika küçük bir çember üzerinde kayar; imza da yanlara ve yukarı kayar, ekranın altından taşmaz. Kayma ekran yüksekliğinin yaklaşık yüzde biridir; 1080p'de en çok 10 piksel.
-- Canlı duvar kâğıdı, sürekli arka plan animasyonu ve iPhone kilit ekranı kapsam dışıdır.
+- Ana ekranda sürekli akan canlı duvar kâğıdı ve iPhone kilit ekranı kapsam dışıdır.
 
 ## İndirme
 
@@ -23,6 +23,7 @@ Kuruluma hazır paketler depodaki `build/` klasöründedir. Depoyu GitHub'da **C
 | Xfce gibi diğer Linux masaüstleri (Xorg) | xscreensaver'ın ekran koruyucusu; kilidi xscreensaver yönetir. Ubuntu 22.04, Debian 12 ve sonrası | [build/linux-screensaver](build/linux-screensaver): `matrixcoderain` |
 | Diğer Wayland masaüstleri (ör. KDE) | Desteklenmiyor. Bu masaüstleri ekran koruyucuyu kendileri çizer. | — |
 | Android 8 ve sonrası | Sistemin ekran koruyucu listesinde görünür; şarjda ve boştayken çalışır | [build/android-screensaver](build/android-screensaver): `matrixcoderain.apk` |
+| Samsung Galaxy, One UI 6 (Android 14) ve sonrası | Tema seti: kilit ekranında akan yağmur, ekran koruyucu, ana ekran ve klavye resmi, uygulamaya özel simgeler ve klasör zemini; renkler ve simgeler Good Lock ile uygulanır | [build/android-theme](build/android-theme): `matrixcoderain-theme.apk` |
 | iPhone (iOS 15 ve sonrası) | Ekran koruyucu değil; açıkken yağmuru ve saati gösteren uygulama. Kendi Apple hesabınızla imzalanarak kurulur. | [build/ios-screensaver](build/ios-screensaver): `matrixcoderain.ipa` |
 
 ## Windows
@@ -134,6 +135,62 @@ Kaldırmak için **Ayarlar › Uygulamalar** bölümünden **Matrix - Kod Yağmu
 
 ```bash
 adb uninstall com.atifdag.matrixcoderain
+```
+
+## Samsung tema seti
+
+Galaxy telefonlar için ayrı bir uygulamadır. Android ekran koruyucusu bu uygulamanın içinde de vardır; tema kuruluysa ayrı ekran koruyucu uygulaması gerekmez. İkisi birlikte kurulursa ekran koruyucu listesinde iki ad görünür: **Matrix - Ekran Koruyucu** (tema) ve **Matrix - Kod Yağmuru** (ayrı uygulama). Set şunlardan oluşur:
+
+- **Kilit ekranı:** Kod yağmuru telefon kilitliyken ve ekran açıkken akar. Saati sistem gösterir; yağmurun üstüne ikinci bir saat çizilmez. Kilit açılınca yağmur durur. Her zaman açık ekranda (AOD) sistem, kilit ekranının son karesini durgun gösterir.
+- **Ana ekran:** Kısık, durgun bir yağmur resmi; simgeler ve yazılar okunur kalır.
+- **Ekran koruyucu:** Android ekran koruyucusunun aynısı; telefon şarjdayken ve boşta kaldığında saat ve imzayla tam ekran yağmur akar.
+- **Simgeler ve klasörler:** Yaygın uygulamaların simgeleri kendi şekliyle, saydam zeminde Matrix yeşili olarak çizilmiştir; arkadaki yağmuru duvar kâğıdı verir. Pakette klasörler için koyu yeşil bir zemin resmi de vardır.
+- **Renkler ve klavye:** Good Lock'un Theme Park modülüyle ana ekran resminden ve Matrix yeşilinden ayarlanır.
+
+**Gerekenler:** One UI 6 (Android 14) veya sonrası. Simgeler, renkler ve klavye için Galaxy Store'dan **Good Lock** ve içinden **Theme Park** modülü.
+
+### 1. Uygulamayı kurun
+
+`build/android-theme/matrixcoderain-theme.apk` dosyasını telefona aktarıp açın ya da bilgisayardan kurun:
+
+```bash
+adb install -r build/android-theme/matrixcoderain-theme.apk
+```
+
+Uygulama listesinde **Matrix Tema** görünür. Adımlar bu uygulamanın ekranındadır; sırayla uygulanır.
+
+### 2. Ana ekran, kilit ekranı ve ekran koruyucu
+
+1. **Ana ekrana kur:** Kısık yağmur resmi ana ekrana kurulur ve galeride **Matrix** albümüne (`Pictures/Matrix` klasörü) `matrix-ana-ekran.png` olarak kaydedilir.
+2. **Kilit ekranına kur:** Açılan duvar kâğıdı ekranında **Kilit ekranı** seçilir. Ana ekran da seçilirse yağmur ana ekranda akmaz; kilit açılınca son kare kısılmış olarak kalır.
+3. **Ekran koruyucu ayarlarını aç:** Listeden **Matrix - Ekran Koruyucu** seçilir. Aynı sayfadaki önizleme ile hemen denenebilir.
+
+### 3. Simgeler
+
+Simgeler tema uygulamasının içindedir; ayrı paket veya bilgisayar gerekmez.
+
+1. **Good Lock › Theme Park › Icon** bölümünde yeni bir simge seti oluşturulur; **Iconpack** listesinin üçüncü taraf paketlerinden **Matrix Tema** seçilir.
+2. Set kaydedilip uygulanır.
+
+Setin uygulama listesinde (düzenleme ekranındaki uygulama düğmesi) **Folder** ögesi de vardır; ona paketteki yeşil klasör resmi (`matrix_folder`) seçilebilir.
+
+Pakette iki tür simge vardır: yaygın uygulamalar için [Simple Icons](https://simpleicons.org) marka logoları ve geliştiricinin telefonunda üretilmiş simgeler. Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler; marka logoları paket adıyla gelir. İkisi de aynı biçimde çizilir. Markalar sahiplerinindir; logolar yalnız uygulamayı tanıtmak için kullanılır. Pakette olmayan bir uygulama kendi simgesiyle kalır.
+
+Theme Park simgeleri setin kaydedildiği anda kopyalar ve uygulanmış seti üzerine kaydetmez. Yeni bir uygulama kurulunca veya tema uygulaması güncellenince yeni adla yeni bir set oluşturulup uygulanır.
+
+### 4. Renkler ve klavye
+
+1. **Theme Park › Theme** bölümünde yeni tema oluşturulur ve resim olarak galeriden `matrix-ana-ekran.png` seçilir. Theme Park renkleri resimden alır; vurgu rengi Matrix yeşili `#00FF46` yapılır.
+2. **Theme Park › Keyboard** bölümünde klavye renkleri ayarlanır: arka plan ve tuşlar siyah `#000000`, tuş yazıları Matrix yeşili `#00FF46`, basılı tuş açık yeşil `#D2FFD2`. Uygulamadaki **Klavye resmini kaydet** düğmesi, arka plan resmi için `matrix-klavye.png` dosyasını galeriye kaydeder.
+
+Theme Park teması uygulanınca ana ekran ve kilit ekranı duvar kâğıtları temanın resmiyle değişir ve kilit ekranındaki yağmur durur. Bu yüzden tema uygulandıktan sonra 2. bölümdeki **Ana ekrana kur** ve **Kilit ekranına kur** yinelenir.
+
+### Kaldırma
+
+Önce Theme Park'ta Samsung'un varsayılan teması ve simgeleri seçilir, duvar kâğıdı değiştirilir. Sonra **Ayarlar › Uygulamalar** bölümünden **Matrix Tema** kaldırılır ya da bilgisayardan:
+
+```bash
+adb uninstall com.atifdag.matrixcoderain.theme
 ```
 
 ## iPhone
