@@ -2,52 +2,88 @@
 # Sütunlar sekmeyle ayrılır: simge adı, virgülle ayrılmış paket adları, marka.
 # Simge dosyası brands/<simge adı>.svg; Theme Park paket adıyla eşler.
 1password	com.onepassword.android,com.agilebits.onepassword	1Password
+500px	com.fivehundredpx.viewer	500px
 accuweather	com.accuweather.android	AccuWeather
 adidas	com.adidas.app	Adidas
 airbnb	com.airbnb.android	Airbnb
+aircanada	com.aircanada	Air Canada
+airfrance	com.airfrance.android.dinamoprd	Air France
+airtable	com.formagrid.airtable	Airtable
 aldinord	de.apptiv.business.android.aldi_de	Aldi Nord
 alibabadotcom	com.alibaba.intl.android.apps.poseidon	Alibaba.com
 aliexpress	com.alibaba.aliexpresshd	AliExpress
 alipay	com.eg.android.AlipayGphone	Alipay
+alltrails	com.alltrails.alltrails	AllTrails
+americanairlines	com.aa.android	American Airlines
 anydesk	com.anydesk.anydeskandroid	AnyDesk
 applemusic	com.apple.android.music	Apple Music
 appletv	com.apple.atve.androidtv.appletv	Apple TV
 asana	com.asana.app	Asana
 audible	com.audible.application	Audible
+audiomack	com.audiomack	Audiomack
+avast	com.avast.android.mobilesecurity	Avast
+axisbank	com.axis.mobile	Axis Bank
 badoo	com.badoo.mobile	Badoo
 bandcamp	com.bandcamp.android	Bandcamp
+bankofamerica	com.infonow.bofa	Bank of America
+barclays	com.barclays.android.barclaysmobilebanking	Barclays
 battledotnet	com.blizzard.messenger	Battle.net
 behance	com.behance.behance	Behance
+bereal	com.bereal.ft	BeReal
 bim	com.bim.bimm	BIM
 binance	com.binance.dev	Binance
 bitbucket	com.atlassian.android.bitbucket	Bitbucket
 bitcoin	de.schildbach.wallet	Bitcoin
+bitdefender	com.bitdefender.security	Bitdefender
 bitwarden	com.x8bit.bitwarden	Bitwarden
 bluesky	xyz.blueskyweb.app	Bluesky
 bookingdotcom	com.booking	Booking.com
 box	com.box.android	Box
 brave	com.brave.browser	Brave
+britishairways	com.ba.mobile	British Airways
+bunq	com.bunq.android	bunq
 burgerking	com.emn8.mobilem8.nativeapp.bk,tr.com.tabgida.burgerking	Burger King
-carrefour	com.carrefour.fid.android	Carrefour
+caixabank	es.lacaixa.mobile.android.newwapicon	CaixaBank
+calendly	com.calendly.app	Calendly
+carrefour	com.carrefour.fid.android,com.carrefoursa.ecommerce	Carrefour
 cashapp	com.squareup.cash	Cash App
 castbox	fm.castbox.audiobook.radio.podcast	Castbox
+ccleaner	com.piriform.ccleaner	CCleaner
+chase	com.chase.sig.android	Chase
 chessdotcom	com.chess	Chess.com
 claude	com.anthropic.claude	Claude
+clickup	co.mangotechnologies.clickup	ClickUp
 cloudflare	com.cloudflare.onedotonedotonedotone	Cloudflare
 cnn	com.cnn.mobile.android.phone	CNN
+codecademy	com.ryzac.codecademygo	Codecademy
 coinbase	com.coinbase.android	Coinbase
+commerzbank	de.commerzbanking.mobil	Commerzbank
 confluence	com.atlassian.android.confluence.core	Confluence
 coursera	org.coursera.android	Coursera
+crunchyroll	com.crunchyroll.crunchyroid	Crunchyroll
+dailymotion	com.dailymotion.dailymotion	Dailymotion
+dashlane	com.dashlane	Dashlane
+dazn	com.dazn	DAZN
+deepl	com.deepl.mobiletranslator	DeepL
 deepseek	com.deepseek.chat	DeepSeek
 deezer	deezer.android.app	Deezer
 deliveroo	com.deliveroo.orderapp	Deliveroo
+delta	com.delta.mobile.android	Delta
+deutschebahn	de.hafas.android.db	Deutsche Bahn
+deutschebank	com.db.pwcc.dbmobile	Deutsche Bank
 discord	com.discord	Discord
 doordash	com.dd.doordash	DoorDash
 dribbble	com.dribbble.android	Dribbble
 dropbox	com.dropbox.android	Dropbox
 duckduckgo	com.duckduckgo.mobile.android	DuckDuckGo
 duolingo	com.duolingo	Duolingo
+ea	com.ea.gp.fifamobile	EA
+easyjet	com.mttnow.droid.easyjet	easyJet
 ebay	com.ebay.mobile	eBay
+edx	org.edx.mobile	edX
+element	im.vector.app,io.element.android.x	Element
+emby	com.mb.android	Emby
+emirates	com.emirates.ek.android	Emirates
 epicgames	com.epicgames.portal	Epic Games
 etsy	com.etsy.android	Etsy
 evernote	com.evernote	Evernote
@@ -61,6 +97,7 @@ fitbit	com.fitbit.FitbitMobile	Fitbit
 flickr	com.yahoo.mobile.client.android.flickr	Flickr
 flightaware	com.flightaware.android.liveFlightTracker	Flightaware
 flipboard	flipboard.app	Flipboard
+foodpanda	com.global.foodpanda.android	foodpanda
 fortnite	com.epicgames.fortnite	Fortnite
 garmin	com.garmin.android.apps.connectmobile	Garmin
 genius	com.genius.android	Genius
@@ -99,61 +136,95 @@ googlesheets	com.google.android.apps.docs.editors.sheets	Google Sheets
 googleslides	com.google.android.apps.docs.editors.slides	Google Slides
 googletasks	com.google.android.apps.tasks	Google Tasks
 googletranslate	com.google.android.apps.translate	Google Translate
+grab	com.grabtaxi.passenger	Grab
+grammarly	com.grammarly.android.keyboard	Grammarly
 hackerrank	com.hackerrank.mobile	HackerRank
+handm	com.hm.goe	H&M
+hdfcbank	com.hdfcbank.android.now	HDFC Bank
 headspace	com.getsomeheadspace.android	Headspace
 here	com.here.app.maps	HERE
 homeassistant	io.homeassistant.companion.android	Home Assistant
+hsbc	uk.co.hsbc.hsbcukmobilebanking,tr.com.hsbc.hsbcturkey	HSBC
 huawei	com.huawei.appmarket	Huawei
 huggingface	com.huggingface.chat	Hugging Face
+icicibank	com.csam.icici.bank.imobile	ICICI Bank
 ifood	br.com.brainweb.ifood	iFood
+ifttt	com.ifttt.ifttt	IFTTT
 iheartradio	com.clearchannel.iheartradio.controller	iHeartRadio
 ikea	com.ingka.ikea.app	IKEA
 indeed	com.indeed.android.jobsearch	Indeed
 inoreader	com.innologica.inoreader	Inoreader
 instacart	com.instacart.client	Instacart
 instagram	com.instagram.android,com.instagram.lite	Instagram
+instapaper	com.instapaper.android	Instapaper
+jellyfin	org.jellyfin.mobile	Jellyfin
 jira	com.atlassian.android.jira.core	Jira
+jitsi	org.jitsi.meet	Jitsi
+joplin	net.cozic.joplin	Joplin
 justeat	com.justeat.app.uk	Just Eat
 kakaotalk	com.kakao.talk	KakaoTalk
 kfc	com.yum.kfc	KFC
 khanacademy	org.khanacademy.android	Khan Academy
+kick	com.kick.mobile	Kick
+kik	kik.android	Kik
 klarna	com.myklarnamobile	Klarna
+klm	com.afklm.mobile.android.gomobile.klm	KLM
 kodi	org.xbmc.kodi	Kodi
+komoot	de.komoot.android	Komoot
+kucoin	com.kubi.kucoin	KuCoin
 lastdotfm	fm.last.android	Last.fm
 lastpass	com.lastpass.lpandroid	LastPass
+leagueoflegends	com.riotgames.league.wildrift	League of Legends
 lichess	org.lichess.mobileapp	Lichess
 lidl	com.lidl.eci.lidlplus	Lidl
 line	jp.naver.line.android	LINE
+lufthansa	com.lufthansa.android.lufthansa	Lufthansa
 lyft	me.lyft.android	Lyft
+malwarebytes	org.malwarebytes.antimalware	Malwarebytes
 mastercard	com.mastercard.priceless	MasterCard
 mastodon	org.joinmastodon.android	Mastodon
 max	com.wbd.stream	Max
+mcafee	com.wsandroid.suite	McAfee
 mcdonalds	com.mcdonalds.app,com.mcdonalds.mobileapp	McDonald's
 medium	com.medium.reader	Medium
+meetup	com.meetup	Meetup
 mega	mega.privacy.android.app	MEGA
 mercadopago	com.mercadopago.wallet	Mercado Pago
 messenger	com.facebook.orca,com.facebook.mlite	Messenger
+miro	com.realtimeboard	Miro
 mistralai	ai.mistral.chat	Mistral AI
 monzo	co.uk.getmondo	Monzo
+mubi	com.mubi	MUBI
 mullvad	net.mullvad.mullvadvpn	Mullvad
+mumble	se.lublin.mumla	Mumble
 n26	de.number26.android	N26
 naver	com.nhn.android.search	Naver
 netflix	com.netflix.mediaclient	Netflix
+newyorktimes	com.nytimes.android	New York Times
+nextcloud	com.nextcloud.client	Nextcloud
+nextdoor	com.nextdoor	Nextdoor
 nike	com.nike.omega	Nike
 nordvpn	com.nordvpn.android	NordVPN
+norton	com.symantec.mobilesecurity	Norton
 notion	notion.id	Notion
 nubank	com.nu.production	Nubank
 obsidian	md.obsidian	Obsidian
+okcupid	com.okcupid.okcupid	okcupid
+okx	com.okinc.okex.gp	OKX
 openvpn	net.openvpn.openvpn	OpenVPN
 opera	com.opera.browser,com.opera.mini.native	Opera
 operagx	com.opera.gx	Opera GX
 oppo	com.heytap.market	OPPO
 osmand	net.osmand,net.osmand.plus	OsmAnd
+owncloud	com.owncloud.android	ownCloud
 pandora	com.pandora.android	Pandora
+paramountplus	com.cbs.app	Paramount+
+payoneer	com.payoneer.android	Payoneer
 paypal	com.paypal.android.p2pmobile	PayPal
 pegasusairlines	com.pozitron.pegasus	Pegasus Airlines
 peloton	com.onepeloton.callisto	Peloton
 perplexity	ai.perplexity.app.android	Perplexity
+pexels	com.pexels.app	Pexels
 philipshue	com.philips.lighting.hue2	Philips Hue
 picpay	com.picpay	PicPay
 picsart	com.picsart.studio	Picsart
@@ -161,44 +232,67 @@ pinterest	com.pinterest	Pinterest
 playstation	com.scee.psxandroid	PlayStation
 plex	com.plexapp.android	Plex
 pocketcasts	au.com.shiftyjelly.pocketcasts	Pocket Casts
+podcastaddict	com.bambuna.podcastaddict	Podcast Addict
 poe	com.poe.android	Poe
 protondrive	me.proton.android.drive	Proton Drive
 protonmail	ch.protonmail.android	Proton Mail
 protonvpn	ch.protonvpn.android	Proton VPN
 pubg	com.tencent.ig	PUBG
+qatarairways	com.m.qr	Qatar Airways
 qq	com.tencent.mobileqq	QQ
+quizlet	com.quizlet.quizletandroid	Quizlet
 quora	com.quora.android	Quora
 reddit	com.reddit.frontpage	Reddit
 replit	com.replit.app	Replit
 revolut	com.revolut.revolut	Revolut
 ring	com.ringapp	Ring
+riotgames	com.riotgames.mobile.leagueconnect	Riot Games
 robinhood	com.robinhood.android	Robinhood
 roblox	com.roblox.client	Roblox
+ryanair	com.ryanair.cheapflights	Ryanair
 sahibinden	com.sahibinden	Sahibinden
 samsung	com.sec.android.app.samsungapps	Samsung
 samsungpay	com.samsung.android.spay	Samsung Pay
+session	network.loki.messenger	Session
 shazam	com.shazam.android	Shazam
 shopee	com.shopee.ph,com.shopee.id	Shopee
 shopify	com.shopify.mobile	Shopify
 signal	org.thoughtcrime.securesms	Signal
+simplenote	com.automattic.simplenote	Simplenote
+sinaweibo	com.sina.weibo	Sina Weibo
+skillshare	com.skillshare.Skillshare	Skillshare
 smartthings	com.samsung.android.oneconnect	SmartThings
 snapchat	com.snapchat.android	Snapchat
+sncf	com.vsct.vsc.mobile.horaireetresa.android	SNCF
 sony	com.sony.songpal.mdr	Sony
 soundcloud	com.soundcloud.android	SoundCloud
+sparkasse	com.starfinanz.smob.android.sfinanzstatus	Sparkasse
+speedtest	org.zwanoo.android.speedtest	Speedtest
 spotify	com.spotify.music	Spotify
 squarespace	com.squarespace.android	Squarespace
 stackoverflow	com.stackexchange.marvin	Stack Overflow
 starbucks	com.starbucks.mobilecard	Starbucks
+starlingbank	com.starlingbank.android	Starling Bank
 steam	com.valvesoftware.android.steam.community	Steam
+stockx	com.stockx.stockx	StockX
 strava	com.strava	Strava
 stripe	com.stripe.android.dashboard	Stripe
+substack	com.substack.app	Substack
+supercell	com.supercell.clashofclans,com.supercell.clashroyale,com.supercell.brawlstars,com.supercell.squad	Supercell
 surfshark	com.surfshark.vpnclient.android	Surfshark
+swiggy	in.swiggy.android	Swiggy
+tacobell	com.tacobell.ordering	Taco Bell
 target	com.target.ui	Target
+teamspeak	com.teamspeak.ts3client	TeamSpeak
 teamviewer	com.teamviewer.teamviewer.market.mobile	TeamViewer
 telegram	org.telegram.messenger,org.telegram.messenger.web,org.thunderdog.challegram	Telegram
+tesco	com.tesco.grocery.view	Tesco
 theguardian	com.guardian	The Guardian
 theweatherchannel	com.weather.Weather	The Weather Channel
 threads	com.instagram.barcelona	Threads
+threema	ch.threema.app	Threema
+thunderbird	net.thunderbird.android	Thunderbird
+ticktick	com.ticktick.task	TickTick
 tidal	com.aspiro.tidal	TIDAL
 tiktok	com.zhiliaoapp.musically,com.ss.android.ugc.trill	TikTok
 tinder	com.tinder	Tinder
@@ -207,8 +301,10 @@ torbrowser	org.torproject.torbrowser	Tor Browser
 tplink	com.tplink.tether	TP-Link
 tradingview	com.tradingview.tradingviewapp	TradingView
 trello	com.trello	Trello
+trezor	io.trezor.suite	Trezor
 tripadvisor	com.tripadvisor.tripadvisor	Tripadvisor
 trivago	com.trivago	trivago
+tubi	com.tubitv	Tubi
 tumblr	com.tumblr	Tumblr
 turkishairlines	com.turkishairlines.mobile	Turkish Airlines
 twitch	tv.twitch.android.app	Twitch
@@ -216,10 +312,13 @@ uber	com.ubercab	Uber
 ubereats	com.ubercab.eats	Uber Eats
 ubiquiti	com.ubnt.easyunifi	Ubiquiti
 udemy	com.udemy.android	Udemy
+underarmour	com.ua.shop	Under Armour
 uniqlo	com.uniqlo.wakeup.android,com.uniqlo.eu.catalogue	Uniqlo
+unitedairlines	com.united.mobile.android	United Airlines
 unsplash	com.unsplash.android	Unsplash
 venmo	com.venmo	Venmo
 viber	com.viber.voip	Viber
+vimeo	com.vimeo.android.videoapp	Vimeo
 vinted	fr.vinted	Vinted
 visa	com.visa.android.vmcp	Visa
 vk	com.vkontakte.android	VK
@@ -229,19 +328,27 @@ vsco	com.vsco.cam	VSCO
 wattpad	wp.wattpad	Wattpad
 waze	com.waze	Waze
 wechat	com.tencent.mm	WeChat
+wellsfargo	com.wf.wellsfargomobile	Wells Fargo
+westernunion	com.westernunion.android.mtapp	Western Union
 whatsapp	com.whatsapp,com.whatsapp.w4b	WhatsApp
 wikipedia	org.wikipedia	Wikipedia
+wire	com.wire	Wire
 wireguard	com.wireguard.android	WireGuard
 wise	com.transferwise.android	Wise
 wish	com.contextlogic.wish	Wish
 wix	com.wix.android	Wix
+wizzair	com.wizzair.WizzAirApp	Wizz Air
 wordpress	org.wordpress.android	WordPress
 x	com.twitter.android	X
+xiaomi	com.xiaomi.smarthome,com.xiaomi.wearable	Xiaomi
 yandexcloud	ru.yandex.disk	Yandex Cloud
 youtube	com.google.android.youtube	YouTube
 youtubekids	com.google.android.apps.youtube.kids	YouTube Kids
 youtubemusic	com.google.android.apps.youtube.music	YouTube Music
 youtubestudio	com.google.android.apps.youtube.creator	YouTube Studio
 zalando	de.zalando.mobile	Zalando
+zalo	com.zing.zalo	Zalo
 zara	com.inditex.zara	Zara
+zoho	com.zoho.mail	Zoho
+zomato	com.application.zomato	Zomato
 zoom	us.zoom.videomeetings	Zoom

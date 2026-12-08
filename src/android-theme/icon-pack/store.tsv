@@ -1,0 +1,140 @@
+# Simple Icons'ta (CC0) logosu olmayan yaygın uygulamalar: Türk bankaları, ödeme,
+# alışveriş, ulaşım ve yayın uygulamaları ile Microsoft, Amazon, Adobe gibi
+# markalar. Simge Play Store'dan indirilip telefondaki simgelerle aynı stile
+# çevrilir (pullStoreIcons görevi); depoya yalnız stillenmiş resim girer
+# (store/matrix_store_<paket>.png). Simgeler uygulama sahiplerinin markasıdır.
+# Sütunlar sekmeyle ayrılır: virgülle ayrılmış paket adları (ilki simgenin
+# kaynağıdır), uygulama adı ve isteğe bağlı şekil yöntemi. Şekil, telefondaki
+# üretici gibi simgenin baskın renginden ayrışan kısımdır; "kenar" yazılan
+# satırda zemin, kenardan başlayıp renk geçişini izleyen bölgedir (renk geçişli
+# veya çok renkli zeminli simgeler için). Telefonda üretilmiş simgesi olan paket
+# için o kullanılır.
+#
+# Türk bankaları
+com.ziraat.ziraatmobil	Ziraat Mobil	kenar
+com.bankkart.mobil	Bankkart Mobil
+com.ziraatkatilim.mobilebanking	Ziraat Katılım
+com.pozitron.iscep	İşCep
+com.softtech.parakod	Maximum Mobil
+com.tmobtech.halkbank	Halkbank Mobil
+com.vakifbank.mobile	VakıfBank Mobil
+com.vakifkatilim.mobil	Vakıf Katılım Mobil
+com.akbank.android.apps.akbank_direkt	Akbank Mobil
+com.akbank.android.apps.axess	Juzdan
+com.garanti.cepsubesi	Garanti BBVA Mobil
+com.garanti.bonusapp	BonusFlaş	kenar
+com.ykb.android	Yapı Kredi Mobil
+com.finansbank.mobile.cepsube	QNB Mobil
+com.enparabank.retail	Enpara Bank
+com.denizbank.mobildeniz	MobilDeniz
+com.teb	CEPTETEB	kenar
+com.ingbanktr.ingmobil	ING Mobil
+com.kuveytturk.mobil	Kuveyt Türk Mobil
+com.tfkb	Türkiye Finans Mobil
+com.albarakaapp	Albaraka Mobil
+com.emlakbank.mobil	Emlak Katılım
+com.dunyakatilim.mobilebanking	Dünya Katılım
+tr.com.hayatfinans.mobilsube	Hayat Finans	kenar
+com.fibabanka.Fibabanka.mobile	Fibabanka
+tr.com.sekerbilisim.mbank	Şeker Mobil
+com.magiclick.odeabank	Odea Mobil
+com.anadolubank.android	Anadolubank Mobil
+tr.com.alternatifbank.vov	Alternatif Bank Mobil
+com.burgan.mobil	Burgan Mobil
+com.onbank.mobil	ON Dijital
+com.colendibank.mobile	ColendiBank
+#
+# Ödeme ve yatırım
+com.mobillium.papara	Papara
+com.akode.tosla	Tosla
+com.ininal.wallet	ininal
+tr.com.param.android	Param
+com.turkcell.paycell	Paycell
+com.bkm.mobil	BKM Express
+com.getmidas.app	Midas
+com.tmob.vodafonewallet.prod	Vodafone Pay
+#
+# Alışveriş, market ve yemek
+trendyol.com	Trendyol	kenar
+com.trendyol.go	Trendyol Go
+com.pozitron.hepsiburada	Hepsiburada
+com.dmall.mfandroid	n11	kenar
+com.ciceksepeti.ciceksepeti	Çiçeksepeti
+com.dolap.android	Dolap
+com.gardrops	Gardrops
+com.abtnprojects.ambatana	letgo
+com.akakce.akakce	Akakçe
+com.cimrimobilevoyager	Cimri
+com.lcwaikiki.android	LC Waikiki
+com.defacto.android	DeFacto
+com.koton.app	Koton
+com.mavi.kartus	Mavi
+com.gratis.android	Gratis
+com.vatanbilgisayar.vatan	Vatan Bilgisayar
+com.getir	getir
+com.inovel.app.yemeksepeti	Yemeksepeti
+com.inomera.sm	Migros
+com.a101kapida.android	A101
+com.positive.ceptesok	Cepte Şok
+#
+# Ulaşım, seyahat, emlak ve ilan
+com.martitech.marti	Martı	kenar
+com.bitaksi.musteri	BiTaksi
+ru.yandex.taxi	Yandex Go
+ee.mtakso.client	Bolt
+com.tranzmate	Moovit	kenar
+com.citymapper.app.release	Citymapper
+com.obilet.androidside	obilet
+com.mobilatolye.android.enuygun	Enuygun
+com.dogan.arabam	arabam.com
+com.emlakjet.kurumsal.sekizbit	Emlakjet
+com.amvg.hemlak	Hepsiemlak
+com.armut.armutha	Armut
+#
+# Dizi, müzik, etkinlik ve iletişim
+com.exxen.android	Exxen
+com.digiturk.tod.mobil	TOD
+com.trt.tabii.android	tabii
+com.dogusdigital.puhutv	puhutv
+com.turkcell.gncplay	fizy
+com.turkcell.ott	TV+
+com.aktifbank.passo	Passo
+com.turkcell.bip	BiP
+tr.gov.saglik.MHRSMOBIL	MHRS
+#
+# Simple Icons'ta olmayan yaygın markalar
+com.openai.chatgpt	ChatGPT
+com.microsoft.office.outlook	Microsoft Outlook	kenar
+com.microsoft.teams	Microsoft Teams
+com.microsoft.office.word	Microsoft Word
+com.microsoft.office.excel	Microsoft Excel
+com.microsoft.office.powerpoint	Microsoft PowerPoint
+com.microsoft.skydrive	Microsoft OneDrive
+com.microsoft.office.officehubrow	Microsoft 365 Copilot
+com.microsoft.emmx	Microsoft Edge
+com.azure.authenticator	Microsoft Authenticator
+com.microsoft.office.onenote	Microsoft OneNote
+com.microsoft.todos	Microsoft To Do
+com.microsoft.bing	Microsoft Bing
+com.linkedin.android	LinkedIn
+com.amazon.mShop.android.shopping	Amazon
+com.amazon.avod.thirdpartyclient	Prime Video
+com.amazon.kindle	Kindle
+com.amazon.dee.app	Alexa
+com.amazon.mp3	Amazon Music
+com.adobe.reader	Acrobat Reader
+com.adobe.lrmobile	Lightroom
+com.adobe.psmobile	Photoshop Express
+com.adobe.spark.post	Adobe Express
+com.adobe.scan.android	Adobe Scan
+com.Slack	Slack
+com.canva.editor	Canva	kenar
+com.lemon.lvoverseas	CapCut
+com.einnovation.temu	Temu
+com.zzkko	SHEIN
+com.disney.disneyplus	Disney+	kenar
+com.truecaller	Truecaller
+app.source.getcontact	Getcontact
+com.niksoftware.snapseed	Snapseed
+com.camerasideas.instashot	InShot
+com.vivaldi.browser	Vivaldi

@@ -174,7 +174,15 @@ Simgeler tema uygulamasının içindedir; ayrı paket veya bilgisayar gerekmez.
 
 Setin uygulama listesinde (düzenleme ekranındaki uygulama düğmesi) **Folder** ögesi de vardır; ona paketteki yeşil klasör resmi (`matrix_folder`) seçilebilir.
 
-Pakette iki tür simge vardır: yaygın uygulamalar için [Simple Icons](https://simpleicons.org) marka logoları ve geliştiricinin telefonunda üretilmiş simgeler. Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler; marka logoları paket adıyla gelir. İkisi de aynı biçimde çizilir. Markalar sahiplerinindir; logolar yalnız uygulamayı tanıtmak için kullanılır. Pakette olmayan bir uygulama kendi simgesiyle kalır.
+Pakette üç tür simge vardır:
+
+- geliştiricinin telefonunda üretilmiş simgeler,
+- Simple Icons'ta logosu olmayan yaygın uygulamaların (Türk bankaları, ödeme, alışveriş ve yayın uygulamaları; Microsoft, Amazon, Adobe gibi markalar) Play Store simgelerinden çizilmiş simgeler,
+- yaklaşık 350 yaygın uygulama için [Simple Icons](https://simpleicons.org) marka logoları.
+
+Hepsi aynı biçimde çizilir. Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler; telefonda olmayan uygulamalar paket adıyla gelir. Markalar sahiplerinindir; logolar yalnız uygulamayı tanıtmak için kullanılır. Pakette olmayan bir uygulama kendi simgesiyle kalır.
+
+Uygulama kendi başlatıcı girişini kapatmışsa (ör. Microsoft SwiftKey) Theme Park onu listelemez; çekmecede kendi simgesiyle kalır.
 
 Theme Park simgeleri setin kaydedildiği anda kopyalar ve uygulanmış seti üzerine kaydetmez. Yeni bir uygulama kurulunca veya tema uygulaması güncellenince yeni adla yeni bir set oluşturulup uygulanır.
 

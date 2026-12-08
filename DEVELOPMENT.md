@@ -144,9 +144,10 @@ Gerekenler, SDK'nın yeri ve imza ekran koruyucuyla aynıdır; SDK yeri gerekirs
 **Simge paketi:** Tema uygulaması aynı zamanda ADW biçiminde bir simge paketidir; Theme Park onu **Matrix Tema** adıyla listeler. Kaynakları `generateIconPack` görevi `src/android-theme/icon-pack/` klasöründen üretir:
 
 - `phone/`: Bir telefonda **Simgeleri üret** düğmesiyle üretilmiş simgeler (256×256 PNG) ve bileşenleri resimlere eşleyen `appfilter.xml`. Simgenin şekli uygulamanın tek renk katmanından, katman yoksa simgenin baskın renginden ayrışan kısımlarından alınır. Simge, uygulamanın paket dosyasından okunan kaynaklarla açılır: sistemin simge isteği uygulanmış simge temasını döndürür ve önceki Matrix simgelerinden yeni simge üretilirdi. Tarayıcı kısayolları (WebAPK) her kurulumda başka adla geldiği için pakete alınmaz.
-- `brands.tsv` ve `brands/`: [Simple Icons](https://github.com/simple-icons/simple-icons) marka simgeleri (CC0, `licenses/SimpleIcons-LICENSE.txt`). Satırlar sekmeyle ayrılır: simge adı, virgülle ayrılmış Android paket adları, marka. Görev her SVG'yi Svg2Vector ve VdPreview ile (Android Gradle eklentisinin kitaplığı) çizer, telefondaki üreticiyle aynı gölge, parıltı ve yeşille boyar. Lisans verisi CC0 olmayan simgeler listeye alınmaz.
+- `store.tsv` ve `store/`: Simple Icons'ta logosu olmayan yaygın uygulamalar (Türk bankaları, ödeme, alışveriş, ulaşım, yayın; Microsoft, Amazon, Adobe, LinkedIn, ChatGPT gibi markalar). `pullStoreIcons` görevi simgeyi Play Store'dan indirir (önce Türkiye, yoksa ABD mağazası) ve telefondaki üreticinin tek renk katmanı olmayan simgeler için yaptığı hesapla (`IconGenerator.contrastShape`) aynı stile çevirir. Depoya yalnız stillenmiş PNG girer; özgün simge `build/gradle-theme/store-icons/` altında kalır. Satırlar sekmeyle ayrılır: virgülle ayrılmış paket adları (ilki simgenin kaynağı), uygulama adı ve isteğe bağlı `kenar`. Renk geçişli veya çok renkli zeminde baskın renk zemini temsil etmez ve şekil leke olur; `kenar` satırında zemin, kenardan başlayıp komşu pikselle rengi yakın olan bölgedir.
+- `brands.tsv` ve `brands/`: [Simple Icons](https://github.com/simple-icons/simple-icons) marka simgeleri (CC0, `licenses/SimpleIcons-LICENSE.txt`). Satırlar sekmeyle ayrılır: simge adı, virgülle ayrılmış Android paket adları, marka. Paket adları Play Store'da doğrulanmıştır. Görev her SVG'yi Svg2Vector ve VdPreview ile (Android Gradle eklentisinin kitaplığı) çizer, telefondaki üreticiyle aynı gölge, parıltı ve yeşille boyar. Lisans verisi CC0 olmayan simgeler listeye alınmaz.
 
-Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler (Galaxy S25 Ultra'da denendi: telefon simgesi çıkarılan Ses Kaydedici, paket adıyla eşlenen marka simgesini aldı). Marka simgeleri bu yüzden `ComponentInfo{paket/paket}` biçiminde yalnız paket adıyla yazılır. Klasör resmi appfilter ile eşlenemez; Theme Park setindeki **Folder** ögesine elle seçilir. Bir paketin telefonda üretilmiş simgesi varsa marka simgesi o paket için kullanılmaz. Görev ayrıca klasör zemini olarak seçilen `matrix_folder` resmini çizer ve resimleri kaynak ayıklamasından koruyan `raw/matrix_icon_pack_keep.xml` dosyasını yazar.
+Theme Park simgeyi önce etkinlik adıyla, bulamazsa paket adıyla eşler (Galaxy S25 Ultra'da denendi: telefon simgesi çıkarılan Ses Kaydedici, paket adıyla eşlenen marka simgesini aldı). Play Store ve marka simgeleri bu yüzden `ComponentInfo{paket/paket}` biçiminde yalnız paket adıyla yazılır. Telefon simgeleri de ayrıca paket adıyla yazılır: başlatıcı etkinliği takma ad (activity-alias) olan uygulamalar (Google One, Google TV, TT OIM) etkinlik adıyla eşlenmez, paket satırıyla eşlenir (S25 Ultra'da denendi). Öncelik sırası telefon simgesi, Play Store simgesi, marka simgesidir. Klasör resmi appfilter ile eşlenemez; Theme Park setinin uygulama listesindeki **Folder** ögesine elle seçilir (S25 Ultra'da denendi). Uygulama kendi başlatıcı etkinliğini kapatmışsa (ör. Microsoft SwiftKey) Theme Park onu listelemez ve temalayamaz. Görev ayrıca klasör zemini olarak seçilen `matrix_folder` resmini çizer ve resimleri kaynak ayıklamasından koruyan `raw/matrix_icon_pack_keep.xml` dosyasını yazar.
 
 Telefondaki simgeleri pakete almak için (USB hata ayıklama açık, tema uygulamasında **Simgeleri üret** yapılmış):
 
@@ -155,6 +156,14 @@ sh src/android-theme/gradlew -p src/android-theme pullIcons
 ```
 
 Görev `icon-pack/phone/` içindeki eski simgeleri siler ve telefondakileri koyar; ardından tema uygulaması yeniden derlenir. Birden çok cihaz bağlıysa `ANDROID_SERIAL` ortam değişkeniyle biri seçilir.
+
+`store.tsv` değişince Play Store simgeleri yenilenir (ağ gerekir; mağazaya yalnız paket adı gider):
+
+```bash
+sh src/android-theme/gradlew -p src/android-theme pullStoreIcons
+```
+
+Görev listeden çıkan uygulamanın resmini siler; indirilemeyen uygulamanın eski resmi kalır ve adı uyarıda yazılır.
 
 Theme Park simge paketini sürüm numarasına göre önbelleğe alır. Bu yüzden tema uygulamasının `versionCode` değeri her derlemede değişir (2026 başından bu yana geçen dakika).
 
@@ -357,7 +366,7 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | Android tema | Yalnız kilit ekranına kurun; ekranı açın, kilidi açın, ekranı kapatın | Kilit ekranında yağmur akar, saat yalnız sistemin saatidir; kilit açılınca `MatrixKilitEkrani` kaydında "Akış durdu" gelir; ekran kapalıyken çizim yapılmaz |
 | Android tema | Her zaman açık ekrana bakın | Son kare durgun; yağmurun üstünde saat yok |
 | Android tema | Ekran koruyucu ayarlarında **Matrix - Ekran Koruyucu**'yu seçip önizleyin | Saat ve imzayla tam ekran yağmur; ayrı ekran koruyucu uygulamasıyla aynı görüntü |
-| Android tema | Theme Park'ta Matrix Tema simge paketiyle set oluşturup uygulayın | Telefondaki ve markalı uygulamaların simgesi kendi şekliyle yeşil; tek renk katmanı olmayan simgelerde de şekil seçilebilir; telefonda simgesi olmayan pakete marka simgesi gelir |
+| Android tema | Theme Park'ta Matrix Tema simge paketiyle set oluşturup uygulayın | Telefondaki ve markalı uygulamaların simgesi kendi şekliyle yeşil; tek renk katmanı olmayan simgelerde de şekil seçilebilir; telefonda simgesi olmayan pakete Play Store veya marka simgesi gelir; Google One ve klasörler de temalı |
 | iPhone simülatörü | Uygulamayı açın | Tam ekran, durum çubuğu yok; görüntü ekranın piksel boyutunda ve keskin |
 | iPhone simülatörü | Ana ekrana dönün veya telefonu kilitleyin, sonra uygulamaya dönün | Kayıtta "Çizim durdu", dönüşte yeni "Çizim başladı" gelir; arada işlemci kullanılmaz |
 | iPhone simülatörü | Telefonu yan çevirin | Yağmur yeni boyutta yeniden başlar; saat ve imza yerinde |
@@ -379,7 +388,7 @@ Otomatik testler kodun doğru derlendiğini ve çizim kurallarını gösterir; g
 | `src/macos-screensaver/` | macOS `.saver` paketi. |
 | `src/android-screensaver/` | Android ekran koruyucu uygulaması. `src/dream/` ekran koruyucu hizmeti, çizici ve Rust köprüsüdür; tema seti de derler. |
 | `src/android-theme/` | Samsung tema seti: kilit ekranı canlı duvar kâğıdı, ekran koruyucu, simge paketi ve kurulum ekranı (ana ekran ve klavye resmi, simge üretimi). `launcher-res/` uygulama simgesidir. |
-| `src/android-theme/icon-pack/` | Simge paketinin kaynağı: telefonda üretilen simgeler (`phone/`) ve Simple Icons marka simgeleri (`brands/`, `brands.tsv`). |
+| `src/android-theme/icon-pack/` | Simge paketinin kaynağı: telefonda üretilen simgeler (`phone/`), Play Store simgelerinden çizilenler (`store/`, `store.tsv`) ve Simple Icons marka simgeleri (`brands/`, `brands.tsv`). |
 | `src/ios-screensaver/` | iPhone uygulaması. |
 | `assets/fonts/` | Programa gömülen yazı tipleri. |
 | `licenses/` | Üçüncü taraf parçaların lisansları: yazı tipleri, Rust kitaplıkları, Kotlin standart kitaplığı. Projenin kendi lisansı kökteki `LICENSE` dosyasındadır. |
